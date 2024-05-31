@@ -3,3 +3,5 @@
 -vsc-extension-quickstart.md
 -.vscodeignore
 .DS_Store
+2_classification_2.ipynb
+*.py
