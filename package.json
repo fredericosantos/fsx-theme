@@ -1,6 +1,11 @@
 {
   "name": "fsx-theme",
   "displayName": "fsx theme",
+  "publisher": "fsx",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/fredericosantos/fsx-copilot-theme"
+  },
   "description": "",
   "version": "0.0.1",
   "engines": {
