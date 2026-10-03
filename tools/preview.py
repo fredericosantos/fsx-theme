@@ -313,6 +313,22 @@ tex2 = ('<div class="row cmp"><div><h3>Before (current rules)</h3><div class="wi
 
 # explained rules: every syntax rule and the colour keys added to the theme, with a reason
 RULE_WHY = {
+    'Keys (JSON, YAML)': 'object keys are labels, so they take the light cyan, the same in JSON and YAML.',
+    'JSON Key': 'JSON keys: light cyan (was purple, which is the keyword colour).',
+    'YAML constants': 'true, false and null in the literal orange, like JSON.', 'YAML anchors and aliases': '&anchor and *alias are references: pink, like decorators.',
+    'Markdown headings': 'headings in the class red, bold, like LaTeX sections.', 'Markdown bold and italic': 'bold text is plain colour in bold (not purple).',
+    'Markdown italic': 'italic text is plain colour in italic.', 'Markdown links': 'link targets in cyan, underlined.', 'Markdown inline code': 'inline code in string green.',
+    'Markdown list markers': 'bullets and numbers in the keyword purple.', 'Markdown quotes': 'quotes dimmed and italic.', 'Markdown code fence language': 'the language name after the fence: builtin yellow.',
+    'Shell commands': 'command names and calls to your functions: near-white, like function calls.', 'Shell function names': 'function definitions: near-white bold.',
+    'Shell options': '-f and --flag options: light cyan.', 'Shell variables': 'variables and $ in the parameter cyan.', 'Shell plain arguments': 'unquoted words are not strings, so they stay plain.',
+    'Shell test operators': '-f, -gt inside [[ ]]: operator soft red.',
+    'C++ types and classes': 'class, struct and template type names: class red.', 'C++ builtin types': 'int, double, bool: builtin type blue.',
+    'C++ functions': 'calls: near-white.', 'C++ function definitions': 'definitions and constructors: near-white bold.', 'C++ preprocessor': '#include, #define and macro names: pink, like decorators.',
+    'C++ pointers and references': '* and & in declarations: operator soft red.',
+    'Rust keywords': 'use, fn, impl, mod: the grammar tags them keyword.other, which the parameter rule coloured cyan. This puts them back to keyword purple.',
+    'Rust types': 'structs, enums and generics: class red.', 'Rust primitive types': 'i32, f64, bool: builtin type blue.', 'Rust lifetimes': "'a lifetimes: light cyan.",
+    'Rust attributes': '#[derive(...)] is a decorator: pink.', 'Rust macros': 'println! and vec!: builtin yellow.', 'Rust functions': 'calls: near-white.', 'Rust function definitions': 'definitions: near-white bold.',
+    'Rust self': 'self and Self recede, like Python self.', 'Rust constants': 'ALL_CAPS constants: literal orange.',
     'Builtin exception': 'ValueError and the other builtin exceptions use the same yellow as builtin functions (scope support.type.exception).',
     'Decorators': 'one colour for the whole decorator. The scope meta.function.decorator support.type is more specific than the builtin-type rule, so @property is not split in two colours.',
     'Builtin function': 'len, sum, print: builtin yellow.',
@@ -349,6 +365,7 @@ KEY_GROUPS = [
     ('Dark text on Red3 buttons (tools/contrast.py keeps these in step)', ['button.foreground', 'checkbox.foreground', 'statusBar.noFolderForeground']),
     ('Ghost text, placeholders, inlay hints: dimmed text colour, not purple', ['editorGhostText.', 'editorInlayHint.']),
     ('Activity bar badge: cyan, so it stands out on the red selected item', ['activityBarBadge.']),
+    ('Terminal ANSI palette: 16 colours from the language (also in the Ghostty config)', ['terminal.ansi']),
     ('Git file states: one hue each, staged brighter than unstaged', ['gitDecoration.']),
 ]
 rows = ''
@@ -369,8 +386,21 @@ rules = ('<p class="note">Every syntax rule and every colour key this project ad
          '<h3>Syntax rules (tokenColors)</h3><table class="rl">' + rows + '</table><h3>Semantic rules</h3><table class="rl">' + srows + '</table>'
          '<h3>Colour keys</h3><table class="rl">' + grows + '</table>')
 
+
+ANSI_NAMES = ['black', 'red', 'green', 'yellow', 'blue', 'magenta', 'cyan', 'white']
+ansi = [C[f'terminal.ansi{n.capitalize()}'] for n in ANSI_NAMES] + [C[f'terminal.ansiBright{n.capitalize()}'] for n in ANSI_NAMES]
+ansi_sw = ''.join(f'<div class="asw"><i style="background:{c}"></i><b>{i}</b><span>{("bright " if i > 7 else "") + ANSI_NAMES[i % 8]}</span><small>{c}</small></div>' for i, c in enumerate(ansi))
+a = lambda i, tx: f'<span style="color:{ansi[i]}">{tx}</span>'
+ansi_demo = ('<div class="win"><pre style="padding:12px 16px;font-size:13px;line-height:1.6;background:none">'
+             + a(10, 'fsx@server') + a(7, ':') + a(12, '~/repos/theme') + a(7, '$ ') + 'ls -la\n'
+             + a(4, 'drwxr-xr-x') + '  ' + a(6, 'themes/') + '  ' + a(5, 'tools/') + '  ' + a(2, 'run.sh') + '  ' + a(1, 'broken.link') + '  ' + a(3, 'README.md') + '  ' + a(8, '.gitignore') + '\n'
+             + a(2, 'ok') + ' build passed   ' + a(3, 'warn') + ' 2 deprecated   ' + a(1, 'error') + ' 1 failed   ' + a(6, 'info') + ' 14 files   ' + a(13, 'hint') + ' try --fix\n'
+             + ' '.join(f'<span style="background:{c};color:#0c0f13"> {i:>2} </span>' for i, c in enumerate(ansi))
+             + '</pre></div>')
+ansi_html = '<p class="note">The same 16 colours are in the theme (terminal.ansi*) and in the Ghostty config (palette = 0..15). Normal colours use the language colours; bright ones are lighter or more vivid.</p><div class="asws">' + ansi_sw + '</div>' + ansi_demo
+
 page = (root / 'tools/preview.tpl.html').read_text()
-for k, v in dict(VARS=vars_css, SYN=syn_css + cmp_css, SYNCMP=syncmp, LANG=lang, TAKE2=take2, RULES=rules, TEX2=tex2, TXCSS=tx_css, GRAPH2=graph2, BTVAR=BT, RAMP2=ramp2, RAMPVARS=ramp_vars, UISEC=uisec, PROPVARS=propvars, PROPVARSB=propvarsb, PROPCHANGESB=propchangesb, PROPCHANGES=propchanges, REDS2=reds2, ODDSEC=('<h2>Review: odd colours</h2>' + oddhtml) if 'warn' in oddhtml else '', NFAM=str(len({v for k, v in AFTER.items() if k != 'magic'})), PALETTE=palette, CODE=code, NUMS=nums, LEGEND=legend, ODD=oddhtml, GIT=gitcmp, STRUCT=struct,
+for k, v in dict(VARS=vars_css, SYN=syn_css + cmp_css, SYNCMP=syncmp, LANG=lang, TAKE2=take2, ANSI=ansi_html, RULES=rules, TEX2=tex2, TXCSS=tx_css, GRAPH2=graph2, BTVAR=BT, RAMP2=ramp2, RAMPVARS=ramp_vars, UISEC=uisec, PROPVARS=propvars, PROPVARSB=propvarsb, PROPCHANGESB=propchangesb, PROPCHANGES=propchanges, REDS2=reds2, ODDSEC=('<h2>Review: odd colours</h2>' + oddhtml) if 'warn' in oddhtml else '', NFAM=str(len({v for k, v in AFTER.items() if k != 'magic'})), PALETTE=palette, CODE=code, NUMS=nums, LEGEND=legend, ODD=oddhtml, GIT=gitcmp, STRUCT=struct,
                  NAME=theme['name']).items():
     page = page.replace('{{' + k + '}}', v)
 import re as _re

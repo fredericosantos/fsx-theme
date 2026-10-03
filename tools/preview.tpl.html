@@ -75,7 +75,7 @@ table.st i{display:block;width:18px;height:18px;border-radius:3px;border:1px sol
 details.sec>summary{cursor:pointer;list-style:none;font-size:16px;font-weight:700;margin:32px 0 12px;padding-bottom:6px;border-bottom:1px solid #ffffff14;color:var(--quickInputList-focusForeground)}
 details.sec>summary::-webkit-details-marker{display:none}details.sec>summary::before{content:"\25B8  ";color:var(--editorLineNumber-foreground)}details.sec[open]>summary::before{content:"\25BE  "}
 .why{color:var(--editorLineNumber-foreground);font-size:12px}table.rl{border-collapse:collapse;width:100%;font-size:12px}table.rl td{padding:4px 10px;border-bottom:1px solid #ffffff0d;vertical-align:top}.rl code{color:var(--editor-foreground)}
-.bar button{margin-right:8px}</style></head><body><main>
+.bar button{margin-right:8px}.asws{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px;margin-bottom:12px}.asw{display:grid;grid-template-columns:34px 1fr;gap:0 8px;background:var(--editor-background);border:1px solid #ffffff10;border-radius:6px;padding:6px 8px;font-size:12px}.asw i{grid-row:span 3;width:34px;height:34px;border-radius:4px}.asw small{color:var(--editorLineNumber-foreground)}</style></head><body><main>
 <h1>{{NAME}} — style guide</h1>
 <p class="note">Generated from <code>themes/color-theme.json</code> by <code>tools/preview.py</code>. Every colour on this page is read from the theme.</p>
 
@@ -154,11 +154,7 @@ link: <a href="#">https://example.com</a>
 </div>
 
 <h2>ANSI terminal palette</h2>
-<p class="note">Not defined in the theme. 16 slots to design.</p>
-<div class="ansi">
- <div>0 black</div><div>1 red</div><div>2 green</div><div>3 yellow</div><div>4 blue</div><div>5 magenta</div><div>6 cyan</div><div>7 white</div>
- <div>8 br black</div><div>9 br red</div><div>10 br green</div><div>11 br yellow</div><div>12 br blue</div><div>13 br magenta</div><div>14 br cyan</div><div>15 br white</div>
-</div>
+{{ANSI}}
 
 {{ODDSEC}}
 
