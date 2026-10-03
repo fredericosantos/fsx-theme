@@ -276,8 +276,42 @@ gchips = ''.join(f'<div class="gb"><span style="background:{c};color:var(--bt)">
 graph2 = ('<p class="note">VS Code uses ONE text colour for every graph badge, so the badge for main (Red2) and the bright lane badges can not have opposite text colours. '
           'Try both:</p><p><button class="btn2" onclick="document.documentElement.style.setProperty(\'--bt\',\'#0c0f13\')">Dark text</button> '
           '<button class="btn2" onclick="document.documentElement.style.setProperty(\'--bt\',\'#ffffff\')">Light text</button></p><div class="gbs">' + gchips + '</div>')
+# LaTeX: current server rules (before) vs proposed, same colour language
+TX_ROLES = [('cm', 'Comments', '#576976', '#576976'), ('kw', 'Structure: \\documentclass, \\usepackage, \\begin, \\end', '#ba8ef7', '#c194ff'),
+            ('env', 'Environment names: figure, itemize', '#abb3b9', '#f6ed6f'), ('sec', 'Section titles', '#ffea6b', '#ff6a80'),
+            ('fmt', 'Formatting commands: \\textbf, \\emph', '#ba8ef7', '#d4dce4'), ('ref', 'Refs, cites, labels, urls', '#89ddff', '#0ecee6'),
+            ('arg', 'Optional arguments [width=...]', '#abb3b9', '#8fe3ee'), ('math', 'Math content', '#ffa763', '#ffa763'),
+            ('mop', 'Math operators and ^ _ & \\\\', '#ffa763', '#e08080'), ('delim', 'Math delimiters $ \\( \\)', '#576976', '#576976'),
+            ('verb', 'Verbatim', '#abb3b9', '#5bec95'), ('txt', 'Body text', '#abb3b9', '#abb3b9')]
+TXB = {k: b for k, _n, b, _a in TX_ROLES}; TXA = {k: a for k, _n, _b, a in TX_ROLES}
+TXCODE = r'''<span class="cm">% proposal draft: sample paper</span>
+<span class="kw">\documentclass</span><span class="arg">[11pt]</span>{<span class="env">article</span>}
+<span class="kw">\usepackage</span><span class="arg">[utf8]</span>{<span class="env">inputenc</span>}
+
+<span class="kw">\begin</span>{<span class="env">document</span>}
+<span class="sec">\section{Introduction}</span><span class="kw"></span>
+<span class="txt">We study </span><span class="fmt">\textbf{symbolic regression}</span><span class="txt"> as in </span><span class="ref">\cite{koza1992}</span><span class="txt">, see Fig.~</span><span class="ref">\ref{fig:a}</span><span class="txt">.</span>
+<span class="txt">Inline math </span><span class="delim">$</span><span class="math">f(x)</span><span class="mop"> = </span><span class="math">x</span><span class="mop">^</span><span class="math">2</span><span class="mop"> + </span><span class="math">\alpha</span><span class="delim">$</span><span class="txt"> and code </span><span class="verb">\verb|run_one()|</span><span class="txt">.</span>
+
+<span class="kw">\begin</span>{<span class="env">equation</span>}<span class="ref">\label{eq:a}</span>
+  <span class="math">y</span><span class="mop"> = </span><span class="math">\sum_{i=1}^{n} w_i x_i</span>
+<span class="kw">\end</span>{<span class="env">equation</span>}
+
+<span class="kw">\begin</span>{<span class="env">tabular</span>}{<span class="env">lcr</span>}
+  <span class="txt">a </span><span class="mop">&amp;</span><span class="txt"> b </span><span class="mop">&amp;</span><span class="txt"> c </span><span class="mop">\\</span>
+<span class="kw">\end</span>{<span class="env">tabular</span>}
+<span class="kw">\end</span>{<span class="env">document</span>}'''
+tx_css = ''.join(f'.txb .{k}{{color:{v}}}' for k, v in TXB.items()) + ''.join(f'.txa .{k}{{color:var(--tx-{k})}}' for k in TXA) + ':root{' + ''.join(f'--tx-{k}:{v};' for k, v in TXA.items()) + '}.txa .sec{font-weight:700}.txb .sec{font-weight:700}.txa .fmt{font-weight:700}'
+def txrow(k, name, h):
+    hh, sa, li = hsl(h)
+    ctrl = ''.join(f'<label>{nm}<input type="range" data-k="{kk}" min="0" max="{mx}" value="{v:.0f}"><output>{v:.0f}</output></label>' for nm, kk, mx, v in (('H', 'h', 360, hh), ('S', 's', 100, sa * 100), ('L', 'l', 100, li * 100)))
+    return (f'<div class="cnr" data-roles="{k}" data-panes="tx"><span class="sp"><i style="background:{TXB[k]}"></i><i class="cur" style="background:{h}"></i></span>'
+            f'<b style="grid-column:2/5">{name}</b><span><span class="curhex">{h}</span></span><em></em><u></u><div class="sl">{ctrl}</div></div>')
+tex2 = ('<div class="row cmp"><div><h3>Before (current rules)</h3><div class="win txb"><pre>' + TXCODE + '</pre></div></div>'
+        '<div><h3>Proposed</h3><div class="win txa"><pre>' + TXCODE + '</pre></div></div></div>'
+        '<div class="cn" style="margin-top:12px">' + ''.join(txrow(k, n, a) for k, n, _b, a in TX_ROLES) + '</div>')
 page = (root / 'tools/preview.tpl.html').read_text()
-for k, v in dict(VARS=vars_css, SYN=syn_css + cmp_css, SYNCMP=syncmp, LANG=lang, TAKE2=take2, GRAPH2=graph2, BTVAR=BT, RAMP2=ramp2, RAMPVARS=ramp_vars, UISEC=uisec, PROPVARS=propvars, PROPVARSB=propvarsb, PROPCHANGESB=propchangesb, PROPCHANGES=propchanges, REDS2=reds2, ODDSEC=('<h2>Review: odd colours</h2>' + oddhtml) if 'warn' in oddhtml else '', NFAM=str(len({v for k, v in AFTER.items() if k != 'magic'})), PALETTE=palette, CODE=code, NUMS=nums, LEGEND=legend, ODD=oddhtml, GIT=gitcmp, STRUCT=struct,
+for k, v in dict(VARS=vars_css, SYN=syn_css + cmp_css, SYNCMP=syncmp, LANG=lang, TAKE2=take2, TEX2=tex2, TXCSS=tx_css, GRAPH2=graph2, BTVAR=BT, RAMP2=ramp2, RAMPVARS=ramp_vars, UISEC=uisec, PROPVARS=propvars, PROPVARSB=propvarsb, PROPCHANGESB=propchangesb, PROPCHANGES=propchanges, REDS2=reds2, ODDSEC=('<h2>Review: odd colours</h2>' + oddhtml) if 'warn' in oddhtml else '', NFAM=str(len({v for k, v in AFTER.items() if k != 'magic'})), PALETTE=palette, CODE=code, NUMS=nums, LEGEND=legend, ODD=oddhtml, GIT=gitcmp, STRUCT=struct,
                  NAME=theme['name']).items():
     page = page.replace('{{' + k + '}}', v)
 w0, w1 = page.index('<h2>Window</h2>'), page.index('<h2>Editor states</h2>')

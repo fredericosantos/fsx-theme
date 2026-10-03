@@ -1,0 +1,47 @@
+% comment: theme test for latex
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage{amsmath, graphicx, hyperref}
+\newcommand{\R}{\mathbb{R}}
+
+\begin{document}
+
+\section{Introduction}\label{sec:intro}
+\subsection*{Background}
+
+We study \textbf{symbolic regression} and \emph{interpretable} models \cite{koza1992,la2016}.
+See Fig.~\ref{fig:a}, Eq.~\eqref{eq:a} and \url{https://example.com}. A footnote\footnote{short note}.
+Inline math $f(x) = x^2 + \alpha_i$, display \[ \int_0^1 x\,dx = \tfrac12 \], and \texttt{code}, \verb|run_one()|.
+
+\begin{equation}\label{eq:a}
+  y = \sum_{i=1}^{n} w_i x_i + \beta \quad \text{where } w_i \in \R
+\end{equation}
+
+\begin{align}
+  a &= b + c \\
+  d &= e
+\end{align}
+
+\begin{itemize}
+  \item first
+  \item second \textit{italic}
+\end{itemize}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.5\textwidth]{plot.pdf}
+  \caption{A caption.}\label{fig:a}
+\end{figure}
+
+\begin{tabular}{lcr}
+  a & b & c \\
+  1 & 2 & 3 \\
+\end{tabular}
+
+\begin{verbatim}
+raw text stays raw
+\end{verbatim}
+
+\bibliographystyle{plain}
+\bibliography{refs}
+\end{document}

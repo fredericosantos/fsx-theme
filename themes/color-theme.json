@@ -942,6 +942,138 @@
       "settings": {
         "foreground": "#c194ff"
       }
+    },
+    {
+      "name": "LaTeX structure",
+      "scope": [
+        "keyword.control.preamble.latex",
+        "keyword.control.include.latex",
+        "keyword.control.layout.latex",
+        "support.function.be.latex",
+        "support.function.general.latex",
+        "keyword.other.item.latex",
+        "storage.type.function.latex"
+      ],
+      "settings": {
+        "foreground": "#c194ff"
+      }
+    },
+    {
+      "name": "LaTeX names and environments",
+      "scope": [
+        "variable.parameter.function.latex"
+      ],
+      "settings": {
+        "foreground": "#f6ed6f"
+      }
+    },
+    {
+      "name": "LaTeX section titles",
+      "scope": [
+        "entity.name.section.latex",
+        "support.function.section.latex"
+      ],
+      "settings": {
+        "foreground": "#ff6a80",
+        "fontStyle": "bold"
+      }
+    },
+    {
+      "name": "LaTeX formatting commands",
+      "scope": [
+        "support.function.emph.latex",
+        "support.function.textbf.latex",
+        "support.function.textit.latex",
+        "support.function.texttt.latex",
+        "support.function.footnote.latex",
+        "support.function.marginpar.latex"
+      ],
+      "settings": {
+        "foreground": "#d4dce4",
+        "fontStyle": "bold"
+      }
+    },
+    {
+      "name": "LaTeX refs, cites, labels, urls",
+      "scope": [
+        "keyword.control.ref.latex",
+        "keyword.control.cite.latex",
+        "keyword.control.label.latex",
+        "support.function.url.latex",
+        "constant.other.reference.citation.latex",
+        "constant.other.reference.label.latex",
+        "variable.parameter.definition.label.latex",
+        "markup.underline.link.latex"
+      ],
+      "settings": {
+        "foreground": "#0ecee6"
+      }
+    },
+    {
+      "name": "LaTeX optional arguments",
+      "scope": [
+        "meta.parameter.optional.latex"
+      ],
+      "settings": {
+        "foreground": "#8fe3ee"
+      }
+    },
+    {
+      "name": "LaTeX math",
+      "scope": [
+        "meta.math.block.latex",
+        "support.class.math.block.environment.latex",
+        "meta.math.block.tex",
+        "support.class.math.block.tex",
+        "constant.other.math.tex",
+        "constant.character.math.tex",
+        "constant.numeric.math.tex",
+        "constant.other.general.math.tex",
+        "support.function.general.tex"
+      ],
+      "settings": {
+        "foreground": "#ffa763"
+      }
+    },
+    {
+      "name": "LaTeX math operators and separators",
+      "scope": [
+        "punctuation.math.operator.tex",
+        "keyword.control.table.cell.latex",
+        "keyword.control.table.newline.latex",
+        "keyword.control.equation.align.latex",
+        "keyword.control.equation.newline.latex"
+      ],
+      "settings": {
+        "foreground": "#e08080"
+      }
+    },
+    {
+      "name": "LaTeX math delimiters",
+      "scope": [
+        "punctuation.definition.string.begin.latex",
+        "punctuation.definition.string.end.latex",
+        "punctuation.definition.string.begin.tex",
+        "punctuation.definition.string.end.tex",
+        "punctuation.definition.math.begin.latex",
+        "punctuation.definition.math.end.latex",
+        "punctuation.section.embedded.begin.math.tex",
+        "punctuation.section.embedded.end.math.tex"
+      ],
+      "settings": {
+        "foreground": "#576976"
+      }
+    },
+    {
+      "name": "LaTeX verbatim",
+      "scope": [
+        "markup.raw.verb.latex",
+        "markup.raw.verbatim.latex",
+        "markup.raw.texttt.latex"
+      ],
+      "settings": {
+        "foreground": "#5bec95"
+      }
     }
   ],
   "semanticTokenColors": {
