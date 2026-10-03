@@ -951,6 +951,7 @@
         "keyword.control.layout.latex",
         "support.function.be.latex",
         "support.function.general.latex",
+        "support.function.general.tex",
         "keyword.other.item.latex",
         "storage.type.function.latex"
       ],
@@ -1028,8 +1029,7 @@
         "constant.other.math.tex",
         "constant.character.math.tex",
         "constant.numeric.math.tex",
-        "constant.other.general.math.tex",
-        "support.function.general.tex"
+        "constant.other.general.math.tex"
       ],
       "settings": {
         "foreground": "#ffa763"
@@ -1073,6 +1073,27 @@
       ],
       "settings": {
         "foreground": "#5bec95"
+      }
+    },
+    {
+      "name": "LaTeX bold text",
+      "scope": [
+        "markup.bold.textbf.latex"
+      ],
+      "settings": {
+        "foreground": "#abb3b9",
+        "fontStyle": "bold"
+      }
+    },
+    {
+      "name": "LaTeX italic text",
+      "scope": [
+        "markup.italic.emph.latex",
+        "markup.italic.textit.latex"
+      ],
+      "settings": {
+        "foreground": "#abb3b9",
+        "fontStyle": "italic"
       }
     }
   ],

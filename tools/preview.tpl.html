@@ -72,7 +72,10 @@ table.st i{display:block;width:18px;height:18px;border-radius:3px;border:1px sol
 .ansi{display:grid;grid-template-columns:repeat(8,1fr);gap:6px}.ansi div{height:44px;border:1px dashed #ffffff30;border-radius:4px;display:flex;align-items:center;justify-content:center;color:var(--editorLineNumber-foreground);font-size:11px}
 .warn{border-left:3px solid var(--statusBar-debuggingBackground);background:var(--editor-background);padding:10px 14px;margin-bottom:8px;font-size:12px}
 .warn i{display:inline-block;width:12px;height:12px;border-radius:2px;margin-right:8px;vertical-align:-1px}
-</style></head><body><main>
+details.sec>summary{cursor:pointer;list-style:none;font-size:16px;font-weight:700;margin:32px 0 12px;padding-bottom:6px;border-bottom:1px solid #ffffff14;color:var(--quickInputList-focusForeground)}
+details.sec>summary::-webkit-details-marker{display:none}details.sec>summary::before{content:"\25B8  ";color:var(--editorLineNumber-foreground)}details.sec[open]>summary::before{content:"\25BE  "}
+.why{color:var(--editorLineNumber-foreground);font-size:12px}table.rl{border-collapse:collapse;width:100%;font-size:12px}table.rl td{padding:4px 10px;border-bottom:1px solid #ffffff0d;vertical-align:top}.rl code{color:var(--editor-foreground)}
+.bar button{margin-right:8px}</style></head><body><main>
 <h1>{{NAME}} — style guide</h1>
 <p class="note">Generated from <code>themes/color-theme.json</code> by <code>tools/preview.py</code>. Every colour on this page is read from the theme.</p>
 
@@ -136,28 +139,11 @@ table.st i{display:block;width:18px;height:18px;border-radius:3px;border:1px sol
 
 <h2>Editor states</h2>
 <p class="note">Strongest to weakest: selection, find match, other matches, inactive selection, word highlight. Inactive selection is the same blue as the selection, fainter.</p>
-<h3>Current</h3>
 <div class="win"><div class="ed" style="grid-template-columns:1fr;padding:12px 16px"><pre style="background:none">
 <span class="hl-sel">selection</span>  <span class="hl-inact">inactive selection</span>  <span class="hl-find">find match</span>  <span class="hl-find2">other matches</span>  <span class="hl-word">word highlight</span>
 bracket match: <span class="hl-br">(</span>x<span class="hl-br">)</span>   cursor: <span class="cur">x</span>   ghost text: <span class="plain">return</span><span class="ghost"> total / len(xs)</span>   inlay hint: <span class="plain">f(</span><span class="inlay">seed:</span> <span class="num">3</span><span class="plain">)</span>
 link: <a href="#">https://example.com</a>
 </pre></div></div>
-<h3>Proposed A: blue selection</h3>
-<div style="{{PROPVARS}}"><div class="win"><div class="ed" style="grid-template-columns:1fr;padding:12px 16px"><pre style="background:none">
-<span class="hl-sel">selection</span>  <span class="hl-inact">inactive selection</span>  <span class="hl-find">find match</span>  <span class="hl-find2">other matches</span>  <span class="hl-word">word highlight</span>
-bracket match: <span class="hl-br">(</span>x<span class="hl-br">)</span>   cursor: <span class="cur">x</span>   ghost text: <span class="plain">return</span><span class="ghost"> total / len(xs)</span>   inlay hint: <span class="plain">f(</span><span class="inlay">seed:</span> <span class="num">3</span><span class="plain">)</span>
-link: <a href="#">https://example.com</a>
-</pre></div></div></div>
-<p class="note" style="margin-top:8px">{{PROPCHANGES}}</p>
-
-<h3>Proposed B: red selection</h3>
-<div style="{{PROPVARSB}}"><div class="win"><div class="ed" style="grid-template-columns:1fr;padding:12px 16px"><pre style="background:none">
-<span class="hl-sel">selection</span>  <span class="hl-inact">inactive selection</span>  <span class="hl-find">find match</span>  <span class="hl-find2">other matches</span>  <span class="hl-word">word highlight</span>
-bracket match: <span class="hl-br">(</span>x<span class="hl-br">)</span>   cursor: <span class="cur">x</span>   ghost text: <span class="plain">return</span><span class="ghost"> total / len(xs)</span>   inlay hint: <span class="plain">f(</span><span class="inlay">seed:</span> <span class="num">3</span><span class="plain">)</span>
-link: <a href="#">https://example.com</a>
-</pre></div></div></div>
-<p class="note" style="margin-top:8px">{{PROPCHANGESB}}</p>
-
 <h2>Widgets</h2>
 <div class="row">
  <div class="sug"><div class="s"><b>sc</b>ore</div><div><b>sc</b>ale</div><div>total</div></div>
@@ -175,6 +161,9 @@ link: <a href="#">https://example.com</a>
 </div>
 
 {{ODDSEC}}
+
+<h2>Theme rules, explained</h2>
+{{RULES}}
 
 <h2>Palette</h2>
 <p class="note">Contrast is against the editor background (WCAG ratio; 4.5:1 is the text threshold).</p>

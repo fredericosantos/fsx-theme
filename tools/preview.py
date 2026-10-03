@@ -310,12 +310,80 @@ def txrow(k, name, h):
 tex2 = ('<div class="row cmp"><div><h3>Before (current rules)</h3><div class="win txb"><pre>' + TXCODE + '</pre></div></div>'
         '<div><h3>Proposed</h3><div class="win txa"><pre>' + TXCODE + '</pre></div></div></div>'
         '<div class="cn" style="margin-top:12px">' + ''.join(txrow(k, n, a) for k, n, _b, a in TX_ROLES) + '</div>')
+
+# explained rules: every syntax rule and the colour keys added to the theme, with a reason
+RULE_WHY = {
+    'Builtin exception': 'ValueError and the other builtin exceptions use the same yellow as builtin functions (scope support.type.exception).',
+    'Decorators': 'one colour for the whole decorator. The scope meta.function.decorator support.type is more specific than the builtin-type rule, so @property is not split in two colours.',
+    'Builtin function': 'len, sum, print: builtin yellow.',
+    'Type': 'builtin types (int, str, list).',
+    'Variable Parameter': 'parameters (and unit keywords) in the parameter cyan.',
+    'Escape Characters': 'string escapes like \\n in pink.',
+    'LaTeX structure': 'commands that shape the document (\\begin, \\usepackage, \\item, \\newcommand) and any command the grammar does not know (\\gls): keyword purple.',
+    'LaTeX names and environments': 'names inside braces after a command (figure, inputenc): builtin yellow.',
+    'LaTeX section titles': 'section commands and their titles: class red, bold.',
+    'LaTeX formatting commands': '\\textbf, \\emph, \\texttt, \\footnote: near-white bold, like function names.',
+    'LaTeX refs, cites, labels, urls': 'anything that points elsewhere (\\ref, \\cite, \\label, \\url): parameter cyan.',
+    'LaTeX optional arguments': 'the [..] arguments: light cyan.',
+    'LaTeX math': 'math content and math commands: literal orange.',
+    'LaTeX math operators and separators': '^, _, & and \\\\ : operator soft red.',
+    'LaTeX math delimiters': '$ and \\( \\): dim grey so the math itself stands out.',
+    'LaTeX verbatim': '\\verb, verbatim and \\texttt: string green.',
+    'LaTeX bold text': 'the text inside \\textbf is plain text colour, bold. Without this rule the markdown bold-purple rule applies to it.',
+    'LaTeX italic text': 'the text inside \\emph and \\textit is plain text colour, italic.',
+}
+SEM_WHY = {
+    'class.definition': 'ty reports class names with the modifier "definition" (not "declaration"), so the rule must say definition.',
+    'function.definition': 'same: definition, near-white bold.', 'method.definition': 'same: methods in near-white bold.',
+    'magicFunction.definition': 'unused by ty today, kept for other servers.', 'decorator': 'ty reports decorators as token type "decorator", so a plain decorator rule is needed.',
+    '*.decorator': 'decorator modifier (other servers).', 'class.decorator': 'decorator modifier on classes (other servers).',
+    'function.builtin': 'builtin functions in builtin yellow.', 'builtinConstant': 'None, True, False in literal orange.', 'property': 'attributes in plain text colour.',
+}
+KEY_GROUPS = [
+    ('Graph badge text: one shared key for every badge, so it is dark', ['scmGraph.historyItemHoverLabelForeground']),
+    ('Source control graph: current branch Red2, lanes red, cyan, amber, soft red, light cyan', ['scmGraph.']),
+    ('New tab style (VS Code 1.139): modernTab keys, plus selected-tab keys', ['modernTab.', 'modernEditorTab.', 'tab.selected']),
+    ('Activity bar selected item: box Red3, dark icon', ['activityBar.activeBackground', 'modernActivityBarItem.']),
+    ('Remote indicator (SSH): Red3, dark text, lighter on hover', ['statusBarItem.remote', 'extensionBadge.remote']),
+    ('Selection is red, find match is amber so they differ', ['editor.selectionBackground', 'editor.inactiveSelectionBackground', 'editor.findMatch', 'editor.wordHighlightBackground']),
+    ('Dark text on Red3 buttons (tools/contrast.py keeps these in step)', ['button.foreground', 'checkbox.foreground', 'statusBar.noFolderForeground']),
+    ('Ghost text, placeholders, inlay hints: dimmed text colour, not purple', ['editorGhostText.', 'editorInlayHint.']),
+    ('Activity bar badge: cyan, so it stands out on the red selected item', ['activityBarBadge.']),
+    ('Git file states: one hue each, staged brighter than unstaged', ['gitDecoration.']),
+]
+rows = ''
+for r in theme['tokenColors']:
+    nm = r.get('name', '')
+    sc = r['scope'] if isinstance(r['scope'], list) else [x.strip() for x in str(r['scope']).split(',')]
+    fg = r['settings'].get('foreground', '')
+    why = RULE_WHY.get(nm) or ('<span class="why">from the original theme</span>' if nm not in RULE_WHY else '')
+    rows += f'<tr><td><i style="display:inline-block;width:12px;height:12px;background:{fg};border-radius:2px"></i> {html.escape(nm)}</td><td><code>{html.escape(", ".join(sc[:4]) + (" +%d" % (len(sc) - 4) if len(sc) > 4 else ""))}</code></td><td>{why}</td></tr>'
+srows = ''.join(f'<tr><td><i style="display:inline-block;width:12px;height:12px;background:{(v["foreground"] if isinstance(v, dict) else v)};border-radius:2px"></i> {html.escape(k)}</td><td></td><td>{SEM_WHY.get(k, "<span class=why>from the original theme</span>")}</td></tr>' for k, v in theme['semanticTokenColors'].items())
+claimed, grows = set(), ''
+for why, prefixes in KEY_GROUPS:
+    ks = [k for k in C if k not in claimed and any(k == q or k.startswith(q) for q in prefixes)]
+    claimed.update(ks)
+    sw = ' '.join(f'<span style="white-space:nowrap"><i style="display:inline-block;width:10px;height:10px;background:{C[k]};border-radius:2px"></i> {html.escape(k)}</span>' for k in ks)
+    grows += f'<tr><td>{why}</td><td colspan="2" class="why">{sw}</td></tr>'
+rules = ('<p class="note">Every syntax rule and every colour key this project added or changed, with the reason. Rules marked "from the original theme" are older than this work.</p>'
+         '<h3>Syntax rules (tokenColors)</h3><table class="rl">' + rows + '</table><h3>Semantic rules</h3><table class="rl">' + srows + '</table>'
+         '<h3>Colour keys</h3><table class="rl">' + grows + '</table>')
+
 page = (root / 'tools/preview.tpl.html').read_text()
-for k, v in dict(VARS=vars_css, SYN=syn_css + cmp_css, SYNCMP=syncmp, LANG=lang, TAKE2=take2, TEX2=tex2, TXCSS=tx_css, GRAPH2=graph2, BTVAR=BT, RAMP2=ramp2, RAMPVARS=ramp_vars, UISEC=uisec, PROPVARS=propvars, PROPVARSB=propvarsb, PROPCHANGESB=propchangesb, PROPCHANGES=propchanges, REDS2=reds2, ODDSEC=('<h2>Review: odd colours</h2>' + oddhtml) if 'warn' in oddhtml else '', NFAM=str(len({v for k, v in AFTER.items() if k != 'magic'})), PALETTE=palette, CODE=code, NUMS=nums, LEGEND=legend, ODD=oddhtml, GIT=gitcmp, STRUCT=struct,
+for k, v in dict(VARS=vars_css, SYN=syn_css + cmp_css, SYNCMP=syncmp, LANG=lang, TAKE2=take2, RULES=rules, TEX2=tex2, TXCSS=tx_css, GRAPH2=graph2, BTVAR=BT, RAMP2=ramp2, RAMPVARS=ramp_vars, UISEC=uisec, PROPVARS=propvars, PROPVARSB=propvarsb, PROPCHANGESB=propchangesb, PROPCHANGES=propchanges, REDS2=reds2, ODDSEC=('<h2>Review: odd colours</h2>' + oddhtml) if 'warn' in oddhtml else '', NFAM=str(len({v for k, v in AFTER.items() if k != 'magic'})), PALETTE=palette, CODE=code, NUMS=nums, LEGEND=legend, ODD=oddhtml, GIT=gitcmp, STRUCT=struct,
                  NAME=theme['name']).items():
     page = page.replace('{{' + k + '}}', v)
-w0, w1 = page.index('<h2>Window</h2>'), page.index('<h2>Editor states</h2>')
-win = page[w0:w1]
-page = page[:w1] + f'<div style="{uivars}">' + win.replace('<h2>Window</h2>', '<h2>Window: CP77 UI chrome</h2>') + '</div>\n' + page[w1:]
+import re as _re
+CLOSED = ('Syntax: before', 'Picks', 'Proposed C', 'Palette', 'Review', 'UI red ramp')
+def wrap(m):
+    title = m.group(1); op = '' if title.startswith(CLOSED) else ' open'
+    return f'<details class="sec"{op}><summary>{title}</summary>{m.group(2)}</details>'
+head, _, rest = page.partition('<h2>')
+rest = '<h2>' + rest
+main_end = rest.index('</main>')
+body, tail = rest[:main_end], rest[main_end:]
+body = _re.sub(r'<h2>(.*?)</h2>(.*?)(?=<h2>|$)', wrap, body, flags=_re.S)
+bar = '<p class="bar"><button class="btn2" onclick="document.querySelectorAll(\'details.sec\').forEach(d=>d.open=true)">Expand all</button><button class="btn2" onclick="document.querySelectorAll(\'details.sec\').forEach(d=>d.open=false)">Collapse all</button></p>'
+page = head + bar + body + tail
 (root / 'preview.html').write_text(page)
 print('wrote', root / 'preview.html', len(use), 'colours')
