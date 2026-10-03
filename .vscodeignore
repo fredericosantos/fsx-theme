@@ -11,3 +11,4 @@ themes/probe-theme.json
 *.py
 *.vsix
 .DS_Store
+examples/**
