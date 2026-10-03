@@ -1,0 +1,287 @@
+"""Build preview.html (style guide) from themes/color-theme.json.  Run: python3 tools/preview.py"""
+import json, re, html, pathlib
+
+root = pathlib.Path(__file__).resolve().parent.parent
+raw = re.sub(r'^\s*//.*$', '', (root / 'themes/color-theme.json').read_text(), flags=re.M)
+theme = json.loads(re.sub(r',(\s*[}\]])', r'\1', raw))
+C, TOK = theme['colors'], theme['tokenColors']
+SEM = {k: (v['foreground'] if isinstance(v, dict) else v) for k, v in theme['semanticTokenColors'].items()}  # rules may be {foreground, bold}
+
+
+def tok(scope):
+    hit = None
+    for r in TOK:
+        s = r['scope'] if isinstance(r['scope'], list) else [x.strip() for x in r['scope'].split(',')]
+        if scope in s and 'foreground' in r['settings']:
+            hit = r['settings']['foreground'].lower()  # last match wins, as in TextMate
+    return hit
+
+
+def lum(h):
+    h = h.lstrip('#')[:6]
+    ch = [int(h[i:i + 2], 16) / 255 for i in (0, 2, 4)]
+    ch = [c / 12.92 if c <= .03928 else ((c + .055) / 1.055) ** 2.4 for c in ch]
+    return .2126 * ch[0] + .7152 * ch[1] + .0722 * ch[2]
+
+
+def contrast(a, b):
+    la, lb = sorted((lum(a), lum(b)), reverse=True)
+    return (la + .05) / (lb + .05)
+
+
+# syntax roles (what the code sample uses) -> resolved colour
+S = dict(
+    kw=tok('keyword'), op=tok('keyword.operator'), const=tok('constant.language'), com=tok('comment'),
+    str=tok('string'), num=tok('constant.numeric'), var=tok('variable'), param=tok('variable.parameter'),
+    call=tok('meta.function-call'), fn=SEM.get('function.definition', C['editor.foreground']).lower(), cls=SEM.get('class.definition', C['editor.foreground']).lower(),
+    builtin=SEM['function.builtin'].lower(), deco=SEM['*.decorator'].lower(), self=SEM['selfParameter'].lower(),
+    meth=SEM.get('method.definition', C['editor.foreground']).lower(), hint=tok('support.type'), prop=SEM['property'].lower(), magic=SEM['*.special-method'].lower(),
+    plain=C['editor.foreground'].lower(), esc=tok('constant.character.escape'), none=SEM['builtinConstant'].lower(), ro=SEM['variable.readonly'].lower(),
+)
+SROLE = {  # label shown on the page
+    'kw': 'keyword / storage', 'op': 'operator', 'const': 'constant.language', 'com': 'comment', 'str': 'string',
+    'num': 'number', 'var': 'variable', 'param': 'parameter', 'call': 'function call', 'fn': 'function declaration',
+    'cls': 'class declaration', 'builtin': 'builtin function / exception', 'deco': 'decorator', 'self': 'self parameter',
+    'meth': 'method definition', 'hint': 'builtin type', 'prop': 'property', 'magic': 'special method', 'plain': 'plain / punctuation',
+    'esc': 'escape', 'none': 'None (builtin constant)', 'ro': 'readonly variable',
+}
+
+# palette: every distinct colour, with where it is used
+use = {}
+for k, v in C.items():
+    use.setdefault(v.lower(), []).append(k)
+for k, v in S.items():
+    use.setdefault(v, []).append('syntax: ' + SROLE[k])
+bg = C['editor.background'].lower()
+
+
+def group(h, keys):
+    if all(k.startswith('syntax') for k in keys): return 'Syntax'
+    if any('ackground' in k for k in keys) and not any(k.startswith('syntax') for k in keys) and len(h) == 7: return 'Surfaces'
+    return 'UI foreground, borders, accents'
+
+
+def swatch(h, keys):
+    c = f'{contrast(h, bg):.1f}:1' if len(h) == 7 else 'alpha'
+    ks = ', '.join(keys[:4]) + (f' +{len(keys) - 4}' if len(keys) > 4 else '')
+    return (f'<div class="sw"><i style="background:{h}"></i><b>{h}</b><u>{c}</u><span>{html.escape(ks)}</span></div>')
+
+
+groups = {}
+for h, keys in sorted(use.items(), key=lambda kv: -lum(kv[0])):
+    groups.setdefault(group(h, keys), []).append(swatch(h, keys))
+palette = ''.join(f'<h3>{g} <small>{len(v)}</small></h3><div class="grid">{"".join(v)}</div>'
+                  for g, v in (('Surfaces', groups.get('Surfaces', [])), ('UI foreground, borders, accents', groups['UI foreground, borders, accents']), ('Syntax', groups['Syntax'])))
+
+code0 = '''<span class="com"># Trial runner — scores one seed.</span>
+<span class="kw">from</span> <span class="plain">dataclasses</span> <span class="kw">import</span> <span class="plain">dataclass</span>
+
+<span class="deco">@dataclass</span>
+<span class="kw">class</span> <span class="cls">Trial</span><span class="plain">:</span>
+    <span class="prop">seed</span><span class="plain">:</span> <span class="hint">int</span> <span class="op">=</span> <span class="num">0</span>
+    <span class="prop">tags</span><span class="plain">:</span> <span class="hint">list</span><span class="plain">[</span><span class="hint">str</span><span class="plain">]</span> <span class="op">=</span> <span class="plain">[]</span>
+    <span class="ro">MAX_STEPS</span> <span class="op">=</span> <span class="num">1_000</span>
+
+    <span class="kw">def</span> <span class="meth">__init__</span><span class="plain">(</span><span class="self">self</span><span class="plain">,</span> <span class="param">seed</span><span class="plain">:</span> <span class="hint">int</span><span class="plain">)</span> <span class="op">-&gt;</span> <span class="none">None</span><span class="plain">:</span>
+        <span class="self">self</span><span class="plain">.</span><span class="prop">seed</span> <span class="op">=</span> <span class="param">seed</span>
+
+    <span class="kw">def</span> <span class="meth">score</span><span class="plain">(</span><span class="self">self</span><span class="plain">,</span> <span class="param">xs</span><span class="plain">:</span> <span class="hint">list</span><span class="plain">[</span><span class="hint">float</span><span class="plain">])</span> <span class="op">-&gt;</span> <span class="hint">float</span><span class="plain">:</span>
+        <span class="kw">if</span> <span class="kw">not</span> <span class="param">xs</span><span class="plain">:</span>
+            <span class="kw">raise</span> <span class="builtin">ValueError</span><span class="plain">(</span><span class="str">"empty</span><span class="esc">\\n</span><span class="str">input"</span><span class="plain">)</span>
+        <span class="var">total</span> <span class="op">=</span> <span class="builtin">sum</span><span class="plain">(</span><span class="param">x</span> <span class="op">*</span> <span class="num">0.5</span> <span class="kw">for</span> <span class="param">x</span> <span class="kw">in</span> <span class="param">xs</span><span class="plain">)</span>
+        <span class="kw">return</span> <span class="call">round</span><span class="plain">(</span><span class="var">total</span> <span class="op">/</span> <span class="builtin">len</span><span class="plain">(</span><span class="param">xs</span><span class="plain">),</span> <span class="num">3</span><span class="plain">)</span> <span class="kw">if</span> <span class="const">True</span> <span class="kw">else</span> <span class="num">0.0</span>
+
+<span class="kw">def</span> <span class="fn">run</span><span class="plain">(</span><span class="param">t</span><span class="plain">:</span> <span class="cls">Trial</span><span class="plain">)</span> <span class="op">-&gt;</span> <span class="hint">float</span><span class="plain">:</span>
+    <span class="kw">return</span> <span class="param">t</span><span class="plain">.</span><span class="call">score</span><span class="plain">([</span><span class="num">1.0</span><span class="plain">])</span>'''
+
+code = code0
+def pastel(h, pct=10):  # lower HSL saturation by pct% (relative), keep hue and lightness
+    import colorsys
+    r, g, b = [int(h[i:i + 2], 16) / 255 for i in (1, 3, 5)]
+    hh, l, sat = colorsys.rgb_to_hls(r, g, b)
+    return '#' + ''.join(f'{round(c * 255):02x}' for c in colorsys.hls_to_rgb(hh, l, sat * (1 - pct / 100)))
+AFTER = dict(kw='#c194ff', op='#f78e8e', str='#5bec95', com='#576976', call='#d4dce4', fn='#d4dce4', meth='#d4dce4', builtin=pastel('#ffea6b'),
+             magic='#d4dce4', cls=S['cls'], hint='#8490cd', const='#ffa763', num=S['num'], none='#ffa763', ro='#ffa763',
+             deco='#fa8edc', esc='#ff8ad1', param=pastel('#6fd3e6'), var='#abb3b9', prop='#abb3b9', plain='#abb3b9', self='#828588')
+assert set(AFTER) == set(S), set(S) ^ set(AFTER)
+def scoped(scope, m): return ''.join(f'.{scope} .{k}{{color:{v}}}' for k, v in m.items())
+CP = {**AFTER, 'builtin': '#f6ed6f', 'magic': '#f6ed6f', 'param': '#0ecee6'}  # CP2077 yellow / cyan / red (third-party hex)
+def scoped_var(scope, pre, m): return ''.join(f'.{scope} .{k}{{color:var(--{pre}-{k})}}' for k in m)
+def root_vars(pre, m): return ''.join(f'--{pre}-{k}:{v};' for k, v in m.items())
+# Proposed C: red / cyan / amber only (+ neutrals), after the Cyberpunk 2077 UI
+UI = dict(kw='#ff6a80', op='#e08080', deco='#bd4242', esc='#bd4242', cls='#f6ed6f', builtin='#e0b070', magic='#e0b070', const='#e0b070',
+          none='#e0b070', ro='#e0b070', hint='#b8924d', param='#0ecee6', str='#8fe3ee', num='#4fb8c8', fn='#d4dce4', meth='#d4dce4',
+          call='#d4dce4', var='#abb3b9', prop='#abb3b9', plain='#abb3b9', self='#828588', com='#576976')
+assert set(UI) == set(S), set(UI) ^ set(S)
+cmp_css = scoped('before', S) + scoped_var('after', 'af', AFTER) + scoped_var('cp', 'cp', CP) + scoped_var('ui', 'ui', UI) + ':root{' + root_vars('af', AFTER) + root_vars('cp', CP) + root_vars('ui', UI) + '}' + '.after .fn,.after .meth,.cp .fn,.cp .meth,.ui .fn,.ui .meth{font-weight:700}'
+def cell(c, ref):
+    return f'<td><i style="background:{c}"></i>{c}</td>' if c != ref else '<td class="same">same</td>'
+cmp_rows = ''.join(f'<tr><td>{SROLE[k]}</td><td><i style="background:{S[k]}"></i>{S[k]}</td>{cell(AFTER[k], S[k])}{cell(CP[k], AFTER[k])}{cell(UI[k], CP[k])}</tr>' for k in S if k != 'magic')
+def pane(title, cls): return f'<div><h3>{title}</h3><div class="win {cls}"><pre>{code}</pre></div></div>'
+syncmp = ('<div class="row cmp">' + pane('Before', 'before') + pane('After (Proposed)', 'after') + pane('After (Cyberpunk)', 'cp') + pane('Proposed C: CP77 UI (red / cyan / amber)', 'ui') + '</div>'
+          '<table class="st" style="margin-top:16px"><tr><th>role</th><th>before</th><th>after (proposed)</th><th>after (cyberpunk, vs proposed)</th><th>C: CP77 UI (vs cyberpunk)</th></tr>' + cmp_rows + '</table>')
+vars_css = ';'.join(f'--{k.replace(".", "-")}:{v}' for k, v in C.items())
+syn_css = ''.join(f'.{k}{{color:{v}}}' for k, v in S.items()) + '.com{font-style:normal}'
+import colorsys
+def odd(h):
+    r,g,b=[int(h[i:i+2],16)/255 for i in (1,3,5)]
+    _,sat,v=colorsys.rgb_to_hsv(r,g,b)
+    return sat>.9 and v>.85
+oddhtml=''.join(f'<div class="warn"><i style="background:{h}"></i><b>{h}</b> — '+html.escape(', '.join(k)) +'</div>'
+                for h,k in use.items() if len(h)==7 and odd(h) and not any(x.startswith('syntax') for x in k)) or '<p class="note">none</p>'
+WORD = dict(kw='if / def', op='+ = &lt;', const='True', com='# note', str='"text"', num='42', var='total', param='xs',
+            call='print()', fn='run()', cls='Trial', meth='score()', builtin='len', deco='@dataclass', self='self', hint='int',
+            prop='.seed', plain='( ) , :', esc='\\n', none='None', ro='MAX_STEPS', magic='')
+byc = {}
+for k, v in S.items():
+    if k != 'magic': byc.setdefault(v, []).append(k)
+rows = ''
+for k, v in S.items():
+    if k == 'magic': continue
+    sh = [SROLE[o] for o in byc[v] if o != k]
+    rows += (f'<tr><td><i style="background:{v}"></i></td><td>{SROLE[k]}</td><td style="color:{v}">{WORD[k]}</td><td>{v}</td>'
+             f'<td class="{"shr" if sh else ""}">{"shared with " + ", ".join(sh) if sh else ""}</td></tr>')
+struct = (f'<p class="note">{len(byc)} distinct colours for {sum(len(x) for x in byc.values())} roles. '
+          'Rows marked <b>shared</b> use a colour another role also uses.</p><table class="st">' + rows + '</table>')
+GIT = [  # (label, letter, theme key, proposed)
+    ('added', 'A', 'added', '#7fc99a'), ('modified', 'M', 'modified', '#e0b070'), ('stage_modified', 'M', 'stageModified', '#f0d28c'),
+    ('untracked', 'U', 'untracked', '#7aa8d6'), ('ignored', 'I', 'ignored', '#66717b'), ('conflicting', 'C', 'conflicting', '#e879b0'),
+    ('submodule', 'S', 'submodule', '#a592d6'), ('renamed', 'R', 'renamed', '#6db8a8'), ('deleted', 'D', 'deleted', '#b86b6b'),
+    ('stage_deleted', 'D', 'stageDeleted', '#e08080')]
+def gcol(title, pick):
+    rows = ''.join(f'<div class="f" style="color:{pick(k, n)}"><span>{n}.py</span><em>{pick(k, n)} {l}</em></div>' for n, l, k, n2 in GIT for n in [n] for _ in [0])
+    return f'<div class="side"><div class="hd">{title}</div>{rows}</div>'
+cur = lambda n, _: C[f'gitDecoration.{dict((a, k) for a, _l, k, _p in GIT)[n]}ResourceForeground'].lower()
+new = lambda n, _: dict((a, p) for a, _l, _k, p in GIT)[n]
+gitcmp = f'<div class="row">{gcol("Explorer", lambda k, n: cur(n, 0))}</div>'
+legend = ''.join(f'<span><i style="background:{S[k]}"></i>{SROLE[k]}</span>' for k in S)
+nums = ''.join(f'<div>{i}</div>' for i in range(1, code.count('\n') + 2))
+
+FAMS = [  # (family, rule, roles) — hue says WHAT it is, brightness says how active
+    ('Structure', 'Keywords that shape the program: purple.', ['kw']),
+    ('Classes', 'Classes: soft red, wherever the name appears.', ['cls']),
+    ('Builtin types', 'int, str, list: dim teal. Types recede so parameters lead.', ['hint']),
+    ('Actions', 'Your functions, methods and calls: near-white. Definitions are bold. Brightness, not hue, marks the verbs.', ['fn', 'meth', 'call']),
+    ('Builtin functions', 'len, sum, print and builtin exceptions like ValueError: yellow, the only use of yellow.', ['builtin']),
+    ('Values', 'Text is green; fixed values (numbers, True, None, constants) are orange.', ['str', 'num', 'const', 'none', 'ro']),
+    ('Meta', 'Things that annotate the code: decorators and string escapes: pink.', ['deco', 'esc']),
+    ('Bindings', 'Parameters are bright cyan, the most visible binding; variables and properties stay plain; self recedes.', ['param', 'var', 'prop', 'self']),
+    ('Glue', 'Operators are salmon, comments are dim grey.', ['op', 'com']),
+]
+def fam(n, rule, roles):
+    sw = ''.join(f'<span class="lw" style="color:{AFTER[r]}{";font-weight:700" if r in ("fn", "meth") else ""}"><i style="background:{AFTER[r]}"></i>{WORD[r] or SROLE[r]}</span>' for r in roles)
+    return f'<div class="fam"><b>{n}</b><p>{rule}</p><div>{sw}</div></div>'
+lang = '<div class="fams">' + ''.join(fam(*f) for f in FAMS) + '</div>'
+# take 2: canonical (fsgp report style + game rarity) vs the theme's softened versions
+CANON = [  # (name, source, canonical hex, theme hex, what it colours)
+    ('CP2077 yellow', 'cp2077?', '#fcec0c', AFTER['builtin'], 'builtin functions and exceptions'),
+    ('CP2077 cyan', 'cp2077?', '#02d7f2', AFTER['param'], 'parameters (important)'),
+    ('CP2077 red', 'cp2077?', '#ff1111', AFTER['cls'], 'classes (Trial): back to the Before colour, editable'),
+    ('Builtin types', 'before', S['hint'], AFTER['hint'], 'int, str, list: the teal'),
+    ('Decorators', 'before', S['deco'], AFTER['deco'], '@dataclass and string escapes'),
+    ('Numbers', 'before', S['num'], AFTER['num'], 'numeric literals: back to cyan'),
+    ('Legendary orange', 'rarity', '#ff8000', AFTER['num'], 'True, None, constants'),
+    ('Epic purple', 'rarity', '#a335ee', AFTER['kw'], 'keywords'),
+    ('Uncommon green', 'rarity', '#1eff00', AFTER['str'], 'strings'),
+    ('Poor grey', 'rarity', '#9d9d9d', AFTER['var'], 'plain text, variables'),
+]
+def hsl(h):
+    r, g, b = [int(h[i:i + 2], 16) / 255 for i in (1, 3, 5)]
+    hh, l, sat = colorsys.rgb_to_hls(r, g, b)
+    return hh * 360, sat, l
+TARGET = {  # canon name -> (roles, panes)
+    'CP2077 yellow': (['builtin', 'magic'], ['cp']), 'CP2077 cyan': (['param'], ['cp']), 'CP2077 red': (['cls'], ['af', 'cp']),
+    'Builtin types': (['hint'], ['af', 'cp']), 'Decorators': (['deco', 'esc'], ['af', 'cp']),
+    'Numbers': (['num'], ['af', 'cp']), 'Legendary orange': (['const', 'none', 'ro'], ['af', 'cp']), 'Epic purple': (['kw'], ['af', 'cp']),
+    'Uncommon green': (['str'], ['af', 'cp']), 'Poor grey': (['var', 'prop', 'plain'], ['af', 'cp'])}
+def row(n, src, c, t, what):
+    roles, panes = TARGET[n]
+    if panes == ['cp']: t = CP[roles[0]]  # sliders start from the pane they control
+    hh, sa, li = hsl(t)
+    ctrl = ''.join(f'<label>{nm}<input type="range" data-k="{k}" min="0" max="{mx}" value="{v:.0f}"><output>{v:.0f}</output></label>'
+                   for nm, k, mx, v in (('H', 'h', 360, hh), ('S', 's', 100, sa * 100), ('L', 'l', 100, li * 100)))
+    where = 'both panes' if len(panes) == 2 else 'Cyberpunk pane'
+    return (f'<div class="cnr" data-roles="{",".join(roles)}" data-panes="{",".join(panes)}"><span class="sp"><i style="background:{c}"></i><i class="cur" style="background:{t}"></i></span>'
+            f'<b>{n}</b><span class="src">{src}</span><span>{c} → <span class="curhex">{t}</span></span><em>{what}</em>'
+            f'<u>sat {hsl(c)[1]:.0%} → {hsl(t)[1]:.0%}</u><div class="sl">{ctrl}<small>→ {where}</small></div></div>')
+canon_html = '<button id="copy">Copy picks as JSON</button><div class="cn">' + ''.join(row(*c) for c in CANON) + '</div>'
+reds = [(h, k) for h, k in use.items() if len(h) == 7 and (hsl(h)[0] < 15 or hsl(h)[0] > 340) and hsl(h)[1] > .3 and .15 < hsl(h)[2] < .8]
+reds_html = '<div class="grid">' + ''.join(swatch(h, k) for h, k in sorted(reds, key=lambda x: -lum(x[0]))) + '</div>'
+take2 = (f'<p class="note">Left swatch: the canonical colour. Right: the one this theme uses (same hue family, lower saturation, so it sits in the UI). <b>cp2077?</b> = from third-party palette sites, not CD Projekt documentation.</p>{canon_html}'
+         )
+
+# named reds: UI = chrome, CODE = syntax text and states
+REDS = [('UI reds', [('Red2', '#903b3b', 'selections, deep surfaces'), ('Red3', '#bd4242', 'active indicators, buttons, badges, selected activity item')]),
+        ('Code reds', [('CodeRed0', '#e08080', 'operators; links and git deleted borrow it'), ('CodeRed1', '#ff6a80', 'classes, tags, errors, git staged-deleted')])]
+def redcard(name, h, what):
+    ks = [k for k in use.get(h, []) if not k.startswith('syntax')]
+    return (f'<div class="steps"><div><i style="background:{h}"></i><b>{name} <small>{h} · {contrast(h, bg):.1f}:1</small></b><span>{what}</span>'
+            f'<span>{html.escape(", ".join(ks[:3]) + (f" +{len(ks) - 3}" if len(ks) > 3 else ""))}</span></div></div>')
+reds2 = ''.join(f'<h3>{g}</h3><div class="row">' + ''.join(redcard(*r) for r in rs) + '</div>' for g, rs in REDS) + \
+    '<p class="note" style="margin-top:12px">Translucent reds not folded in: editor.inactiveSelectionBackground (#903b3b70, Red2 at 44%), editorIndentGuide.activeBackground1 (#d53e3e7c).</p>'
+
+
+PROP = {'editor.inactiveSelectionBackground': '#20406270', 'editor.findMatchHighlightBackground': '#e0808038', 'editor.wordHighlightBackground': '#abb3b920'}
+propvars = ';'.join(f'--{k.replace(".", "-")}:{v}' for k, v in PROP.items())
+propchanges = '; '.join(f'{k}: {C[k]} → {v}' for k, v in PROP.items())
+PROPB = {'editor.selectionBackground': '#903b3b', 'editor.inactiveSelectionBackground': '#903b3b70', 'editor.findMatchBackground': '#6b5424',
+         'editor.findMatchHighlightBackground': '#e0b07038', 'editor.wordHighlightBackground': '#abb3b920'}
+propvarsb = ';'.join(f'--{k.replace(".", "-")}:{v}' for k, v in PROPB.items())
+propchangesb = '; '.join(f'{k}: {C[k]} → {v}' for k, v in PROPB.items())
+GROUPS = [('Keywords', ['kw']), ('Operators', ['op']), ('Classes', ['cls']), ('Builtins: functions, exceptions, constants', ['builtin', 'magic', 'const', 'none', 'ro']),
+          ('Builtin types', ['hint']), ('Parameters', ['param']), ('Strings', ['str']), ('Numbers', ['num']), ('Decorators and escapes', ['deco', 'esc']),
+          ('Functions and calls (near-white, defs bold)', ['fn', 'meth', 'call']), ('Variables and properties', ['var', 'prop', 'plain'])]
+def uirow(name, roles):
+    t = UI[roles[0]]; hh, sa, li = hsl(t)
+    ctrl = ''.join(f'<label>{nm}<input type="range" data-k="{k}" min="0" max="{mx}" value="{v:.0f}"><output>{v:.0f}</output></label>'
+                   for nm, k, mx, v in (('H', 'h', 360, hh), ('S', 's', 100, sa * 100), ('L', 'l', 100, li * 100)))
+    return (f'<div class="cnr" data-roles="{",".join(roles)}" data-panes="ui"><span class="sp"><i class="cur" style="background:{t}"></i></span>'
+            f'<b style="grid-column:2/5">{name}</b><span><span class="curhex">{t}</span></span><em></em><u></u><div class="sl">{ctrl}</div></div>')
+CHROME = {  # UI chrome overrides for the CP77 UI window mock: links/focus/progress cyan, modified amber, git in the three hues
+    'textLink.foreground': '#8fe3ee', 'focusBorder': '#0ecee6', 'progressBar.background': '#0ecee6', 'extensionButton.prominentBackground': '#0ecee6',
+    'statusBar.debuggingBackground': '#e0b070', 'editorLineNumber.activeForeground': '#f6ed6f', 'editorInlayHint.foreground': '#4fb8c8',
+    'gitDecoration.addedResourceForeground': '#8fe3ee', 'gitDecoration.modifiedResourceForeground': '#e0b070',
+    'gitDecoration.stageModifiedResourceForeground': '#f6ed6f', 'gitDecoration.untrackedResourceForeground': '#4fb8c8',
+    'gitDecoration.ignoredResourceForeground': '#66717b', 'gitDecoration.conflictingResourceForeground': '#ff6a80',
+    'gitDecoration.submoduleResourceForeground': '#0ecee6', 'gitDecoration.renamedResourceForeground': '#b8924d',
+    'gitDecoration.deletedResourceForeground': '#e08080', 'gitDecoration.stageDeletedResourceForeground': '#ff6a80'}
+uivars = ';'.join(f'--{k.replace(".", "-")}:{v}' for k, v in CHROME.items())
+uisec = ('<p class="note">Everything restricted to the three Cyberpunk 2077 UI hues: red (danger, structure), cyan (data), amber and yellow (system, headline), plus neutral greys. '
+         'Sliders edit the CP77 UI pane only.</p><div class="cn">' + ''.join(uirow(n, r) for n, r in GROUPS) + '</div>')
+# UI red ramp: one hue (red), six lightness levels
+RAMP = [('r1', 'Red0', '#4a1c1c', 'hover fills, subtle surfaces'), ('r2', 'Red1', '#6f2a2a', 'inactive selection, dim fills'),
+        ('r3', 'Red2', '#903b3b', 'editor selection, current branch (graph badge text is dark, 2.6:1)'), ('r4', 'Red3', '#bd4242', 'indicators, buttons, status bar, selected activity item, remote indicator, graph lane 1'),
+        ('r5', 'Red4', '#c76b6b', 'hover and active accents'), ('r6', 'Red5', '#d59090', 'focus outlines, highlighted text')]
+def ramprow(i, name, h, what):
+    hh, sa, li = hsl(h)
+    ctrl = ''.join(f'<label>{nm}<input type="range" data-k="{k}" min="0" max="{mx}" value="{v:.0f}"><output>{v:.0f}</output></label>'
+                   for nm, k, mx, v in (('H', 'h', 360, hh), ('S', 's', 100, sa * 100), ('L', 'l', 100, li * 100)))
+    return (f'<div class="cnr" data-roles="{i}" data-panes="rr"><span class="sp"><i class="cur" style="background:{h}"></i></span>'
+            f'<b>{name}</b><span class="src"></span><span class="curhex">{h}</span><em>{what}</em><u></u><div class="sl">{ctrl}</div></div>')
+DARK_IDS = {'r4', 'r5', 'r6'}  # Red3-Red5 take dark text; Red0-Red2 take light text (see tools/contrast.py)
+txt = lambda i: '#0c0f13' if i in DARK_IDS else '#ffffff'
+ramp_vars = ''.join(f'--rr-{i}:{h};' for i, _n, h, _w in RAMP)
+ramp_demo = ('<div class="rrs">' + ''.join(f'<div style="background:var(--rr-{i});color:{txt(i)}"><b>{n}</b><span>{contrast(txt(i), h):.1f}:1 {"dark" if i in DARK_IDS else "light"} text</span></div>' for i, n, h, _w in RAMP) + '</div>'
+             '<div class="rrs mock"><span style="background:var(--rr-r1);color:#fff">hover</span><span style="background:var(--rr-r2);color:#fff">inactive selection</span>'
+             '<span style="background:var(--rr-r3);color:#fff">selection</span><span style="background:var(--rr-r4);color:#0c0f13">button</span>'
+             '<span style="background:var(--rr-r5);color:#0c0f13">hover accent</span><span style="background:var(--rr-r6);color:#0c0f13">tint</span>'
+             '<span style="border:1px solid var(--rr-r5)">outline</span></div>')
+ramp2 = ('<p class="note">One hue (red) at six lightness levels, Red0 (darkest) to Red5. '
+         'Code reds stay separate: more saturated and slightly pink.</p>' + ramp_demo + '<div class="cn" style="margin-top:12px">' + ''.join(ramprow(*r) for r in RAMP) + '</div>')
+# source control graph badges: one text colour (scmGraph.historyItemHoverLabelForeground) is shared by every badge
+BT = C.get('scmGraph.historyItemHoverLabelForeground', '#0c0f13')  # default observed dark in VS Code 1.139; unset in the theme
+GB = [('main (current)', C['scmGraph.historyItemRefColor']), ('origin/main', C['scmGraph.historyItemRemoteRefColor']), ('base ref', C['scmGraph.historyItemBaseRefColor'])] + \
+     [(f'lane {i}', C[f'scmGraph.foreground{i}']) for i in range(1, 6)]
+gchips = ''.join(f'<div class="gb"><span style="background:{c};color:var(--bt)">{n}</span><small>dark {contrast("#0c0f13", c):.1f}:1 · light {contrast("#ffffff", c):.1f}:1</small></div>' for n, c in GB)
+graph2 = ('<p class="note">VS Code uses ONE text colour for every graph badge, so the badge for main (Red2) and the bright lane badges can not have opposite text colours. '
+          'Try both:</p><p><button class="btn2" onclick="document.documentElement.style.setProperty(\'--bt\',\'#0c0f13\')">Dark text</button> '
+          '<button class="btn2" onclick="document.documentElement.style.setProperty(\'--bt\',\'#ffffff\')">Light text</button></p><div class="gbs">' + gchips + '</div>')
+page = (root / 'tools/preview.tpl.html').read_text()
+for k, v in dict(VARS=vars_css, SYN=syn_css + cmp_css, SYNCMP=syncmp, LANG=lang, TAKE2=take2, GRAPH2=graph2, BTVAR=BT, RAMP2=ramp2, RAMPVARS=ramp_vars, UISEC=uisec, PROPVARS=propvars, PROPVARSB=propvarsb, PROPCHANGESB=propchangesb, PROPCHANGES=propchanges, REDS2=reds2, ODDSEC=('<h2>Review: odd colours</h2>' + oddhtml) if 'warn' in oddhtml else '', NFAM=str(len({v for k, v in AFTER.items() if k != 'magic'})), PALETTE=palette, CODE=code, NUMS=nums, LEGEND=legend, ODD=oddhtml, GIT=gitcmp, STRUCT=struct,
+                 NAME=theme['name']).items():
+    page = page.replace('{{' + k + '}}', v)
+w0, w1 = page.index('<h2>Window</h2>'), page.index('<h2>Editor states</h2>')
+win = page[w0:w1]
+page = page[:w1] + f'<div style="{uivars}">' + win.replace('<h2>Window</h2>', '<h2>Window: CP77 UI chrome</h2>') + '</div>\n' + page[w1:]
+(root / 'preview.html').write_text(page)
+print('wrote', root / 'preview.html', len(use), 'colours')

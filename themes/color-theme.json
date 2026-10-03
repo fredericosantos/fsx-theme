@@ -1,4 +1,10 @@
 {
+// Named reds. UI ramp (one hue, dark to light) for chrome; CodeRed for syntax text and states.
+//   Red0 #4a1c1c  hover fills            Red3 #bd4242  indicators, buttons, selected activity item, remote indicator, lane 1 (dark text)
+//   Red1 #6f2a2a  inactive selection     Red4 #c76b6b  hover/active accents
+//   Red2 #903b3b  selection, current branch (graph badge text stays dark)   Red5 #d59090  focus outlines
+//   CodeRed0 #e08080  operators; links and git "deleted" borrow it
+//   CodeRed1 #ff6a80  classes, tags, errors, git "staged deleted"
   "name": "fsx theme",
   "type": "dark",
   "colors": {
@@ -10,9 +16,9 @@
     // "titleBar.border": "#00000060",
     "editor.background": "#1a1d25",
     "editor.foreground": "#abb3b9",
-    "editor.selectionBackground": "#204062",
+    "editor.selectionBackground": "#903b3b",
     "editor.selectionHighlightBorder": "#abb3b9",
-    "editor.wordHighlightBackground": "#abb3b930",
+    "editor.wordHighlightBackground": "#abb3b920",
     "statusBar.background": "#0c0f13",
     "statusBar.foreground": "#abb3b9",
     "statusBar.debuggingBackground": "#ffa763",
@@ -21,6 +27,23 @@
     "statusBar.noFolderForeground": "#0c0f13",
     "sideBar.background": "#0c0f13",
     "activityBar.activeBorder": "#bd4242",
+    "scmGraph.historyItemHoverLabelForeground": "#0c0f13",
+    "scmGraph.historyItemRefColor": "#903b3b",
+    "scmGraph.historyItemRemoteRefColor": "#e0b070",
+    "scmGraph.historyItemBaseRefColor": "#0ecee6",
+    "scmGraph.foreground1": "#bd4242",
+    "scmGraph.foreground2": "#02d7f2",
+    "scmGraph.foreground3": "#e0b070",
+    "scmGraph.foreground4": "#e08080",
+    "scmGraph.foreground5": "#8fe3ee",
+    "statusBarItem.remoteBackground": "#bd4242",
+    "statusBarItem.remoteForeground": "#0c0f13",
+    "statusBarItem.remoteHoverForeground": "#0c0f13",
+    "statusBarItem.remoteHoverBackground": "#c76b6b",
+    "extensionBadge.remoteBackground": "#bd4242",
+    "extensionBadge.remoteForeground": "#0c0f13",
+    "activityBar.activeBackground": "#bd4242",
+    "modernActivityBarItem.activeForeground": "#0c0f13",
     "sideBar.foreground": "#abb3b9",
     "sideBar.border": "#00000000",
     "sideBarSectionHeader.background": "#1a1d25",
@@ -31,7 +54,7 @@
     "activityBar.inactiveForeground": "#abb3b9",
     "editorCursor.foreground": "#abb3b9",
     "editorCursor.background": "#2a2f23",
-    "activityBarBadge.background": "#bd4242",
+    "activityBarBadge.background": "#0ecee6",
     "activityBarBadge.foreground": "#0c0f13",
     "focusBorder": "#707a84",
     // "editor.lineHighlightBorder": "#abb3b915",
@@ -57,6 +80,19 @@
     "tab.activeForeground": "#abb3b9",
     "tab.hoverBackground": "#1a1d25",
     "tab.activeBorderTop": "#bd4242",
+    "tab.selectedBorderTop": "#bd4242",
+    "tab.selectedBackground": "#0c0f13",
+    "tab.selectedForeground": "#abb3b9",
+    "modernTab.activeBackground": "#1a1d25",
+    "modernTab.activeForeground": "#d4dce4",
+    "modernTab.hoverBackground": "#1a1d25",
+    "modernTab.hoverForeground": "#d4dce4",
+    "modernEditorTab.activeBackground": "#1a1d25",
+    "modernEditorTab.activeForeground": "#d4dce4",
+    "modernEditorTab.inactiveBackground": "#00000000",
+    "modernEditorTab.hoverBackground": "#1a1d25",
+    "modernEditorTab.hoverForeground": "#d4dce4",
+    "modernEditorTab.activeHoverBackground": "#1a1d25",
     "tab.border": "#00000000",
     "editorLineNumber.foreground": "#707a84",
     "editorLineNumber.activeForeground": "#bd4242",
@@ -70,42 +106,42 @@
     "list.dropBackground": "#1a1d25",
     "list.focusOutline": "#707a84",
     "selection.background": "#89ddff40",
-    "textLink.foreground": "#d67575",
+    "textLink.foreground": "#e08080",
     "textLink.activeForeground": "#bd4242",
     "toolbar.hoverBackground": "#707a8430",
     "editorIndentGuide.background1": "#abb3b913",
     "editorIndentGuide.activeBackground1": "#d53e3e7c",
-    "editorInlayHint.foreground": "#a78ef782",
-    "editor.inlineValuesForeground": "#ff0000",
+    "editorInlayHint.foreground": "#abb3b982",
+    "editor.inlineValuesForeground": "#ff6a80",
     "editorLink.activeForeground": "#bd4242",
     // "editorInfo.foreground": "#bd4242",
     "pickerGroup.foreground": "#bd4242",
     // EDITOR FIND
-    "editor.findMatchBackground": "#903b3b",
-    "editor.findMatchHighlightBackground": "#d6757551",
+    "editor.findMatchBackground": "#6b5424",
+    "editor.findMatchHighlightBackground": "#e0b07038",
     // "editor.findRangeHighlightBackground": "#1e00ff",
     // "editor.findRangeHighlightBorder": "#ff00002d",
     // "editor.findMatchBorder": "#4000ff",
     // GIT DECORATION
-    "gitDecoration.addedResourceForeground": "#00aeff",
+    "gitDecoration.addedResourceForeground": "#7fc99a",
     // Added Resource: Create a new file in your repository and add it to your repository without committing.
-    "gitDecoration.modifiedResourceForeground": "#ff6f00",
+    "gitDecoration.modifiedResourceForeground": "#e0b070",
     // Modified Resource: Modify an existing file that has been committed to the repository previously.
-    "gitDecoration.stageModifiedResourceForeground": "#ff0000",
+    "gitDecoration.stageModifiedResourceForeground": "#f0d28c",
     // Staged Modified Resource: After modifying a file, stage it for commit but do not commit yet.
-    "gitDecoration.untrackedResourceForeground": "#91c57a",
+    "gitDecoration.untrackedResourceForeground": "#7aa8d6",
     // Untracked Resource: Create a new file in your repository but do not add it to the repository.
-    "gitDecoration.ignoredResourceForeground": "#abb3b98a",
+    "gitDecoration.ignoredResourceForeground": "#66717b",
     // Ignored Resource: Add a file to your .gitignore to ignore it in your repository.
-    "gitDecoration.conflictingResourceForeground": "#2bff00",
+    "gitDecoration.conflictingResourceForeground": "#e879b0",
     // Conflicting Resource: Create a merge conflict by editing the same part of a file in two different branches, then merge.
-    "gitDecoration.submoduleResourceForeground": "#0077ff",
+    "gitDecoration.submoduleResourceForeground": "#a592d6",
     // Submodule Resource: If your repository contains submodules, they will be displayed with this color.
-    "gitDecoration.renamedResourceForeground": "#ff00ee",
+    "gitDecoration.renamedResourceForeground": "#6db8a8",
     // Renamed Resource: Rename a file that is tracked by git to see this color in action.
-    "gitDecoration.deletedResourceForeground": "#00ff99",
+    "gitDecoration.deletedResourceForeground": "#e08080",
     // Deleted Resource: Delete a file that is tracked by git but do not commit the deletion yet.
-    "gitDecoration.stageDeletedResourceForeground": "#ff0084",
+    "gitDecoration.stageDeletedResourceForeground": "#ff6a80",
     // Staged Deleted Resource: After deleting a tracked file, stage the deletion but do not commit yet.
     // GITLENS
     // "gitlens.decorations.addedForegroundColor": "#ff0000",
@@ -177,12 +213,12 @@
     "editorSuggestWidget.border": "#ffffff12",
     // "editorSuggestWidget.foreground": "#ff0000",
     "editorSuggestWidget.selectedIconForeground": "#ffffff",
-    "editor.inactiveSelectionBackground": "#ff000072",
+    "editor.inactiveSelectionBackground": "#903b3b70",
     "editorSuggestWidget.highlightForeground": "#bd4242",
     "editorSuggestWidget.focusHighlightForeground": "#bd4242",
-    // "editorGhostText.background": "#ba8ef7",
+    // "editorGhostText.background": "#c194ff",
     // "editorGhostText.border": "#0d00ff",
-    "editorGhostText.foreground": "#a78ef782",
+    "editorGhostText.foreground": "#abb3b982",
     "editorBracketMatch.background": "#bd4242",
     "editorBracketMatch.border": "#bd4242",
     // EDITOR WIDGET
@@ -208,14 +244,14 @@
     "welcomePage.tileHoverBackground": "#ffffff21",
     "welcomePage.tileBorder": "#bd42427a",
     "walkthrough.stepTitle.foreground": "#d4dce4",
-    "walkThrough.embeddedEditorBackground": "#ff0000",
+    "walkThrough.embeddedEditorBackground": "#1a1d25",
     // INPUT
     // "input.border": "#bd4242",
     "inputOption.activeBorder": "#bd4242",
     // MISC
     "progressBar.background": "#bd4242",
     // "icon.foreground": "#bd4242",
-    "notebookStatusErrorIcon.foreground": "#de2020",
+    "notebookStatusErrorIcon.foreground": "#ff6a80",
     "notebookStatusSuccessIcon.foreground": "#57da10",
   },
   "semanticHighlighting": true,
@@ -231,7 +267,7 @@
         "storage.modifier"
       ],
       "settings": {
-        "foreground": "#ba8ef7"
+        "foreground": "#c194ff"
       }
     },
     {
@@ -240,7 +276,7 @@
         "keyword.operator"
       ],
       "settings": {
-        "foreground": "#f78e8e",
+        "foreground": "#e08080",
         // "foreground": "#abb9ad"
       }
     },
@@ -279,7 +315,7 @@
         "string constant.other.placeholder"
       ],
       "settings": {
-        "foreground": "#a0a7ad"
+        "foreground": "#abb3b9"
       }
     },
     {
@@ -317,12 +353,21 @@
       }
     },
     {
+      "name": "Builtin exception",
+      "scope": [
+        "support.type.exception"
+      ],
+      "settings": {
+        "foreground": "#f6ed6f"
+      }
+    },
+    {
       "name": "Builtin function",
       "scope": [
         "support.function.builtin"
       ],
       "settings": {
-        "foreground": "#89ddff"
+        "foreground": "#f6ed6f"
       }
     },
     {
@@ -342,7 +387,7 @@
         "support.class.component"
       ],
       "settings": {
-        "foreground": "#ba8ef7"
+        "foreground": "#c194ff"
       }
     },
     {
@@ -367,7 +412,7 @@
         // "entity.name.function"
       ],
       "settings": {
-        "foreground": "#ffea6b"
+        "foreground": "#d4dce4"
       }
     },
     // {
@@ -439,7 +484,7 @@
         "variable.parameter"
       ],
       "settings": {
-        "foreground": "#8ab4d6"
+        "foreground": "#0ecee6"
       }
     },
     {
@@ -470,7 +515,7 @@
         // "entity.name.function"
       ],
       "settings": {
-        "foreground": "#ffea6b"
+        "foreground": "#d4dce4"
       }
     },
     {
@@ -545,7 +590,7 @@
         "variable.function.constructor"
       ],
       "settings": {
-        "foreground": "#ffea6b"
+        "foreground": "#d4dce4"
       }
     },
     {
@@ -565,7 +610,7 @@
         "support.type.sys-types"
       ],
       "settings": {
-        "foreground": "#89ddff"
+        "foreground": "#8490cd"
       }
     },
     {
@@ -647,7 +692,7 @@
         "constant.character.escape"
       ],
       "settings": {
-        "foreground": "#89ddff"
+        "foreground": "#ff8ad1"
       }
     },
     {
@@ -667,10 +712,11 @@
         "tag.decorator.js",
         "tag.decorator.js punctuation.definition.tag.js",
         "entity.name.function.decorator",
+        "meta.function.decorator support.type",
         "meta.function.decorator",
       ],
       "settings": {
-        "foreground": "#89ddff"
+        "foreground": "#fa8edc"
       }
     },
     {
@@ -679,7 +725,7 @@
         "source.js constant.other.object.key.js string.unquoted.label.js"
       ],
       "settings": {
-        "foreground": "#b15e7c"
+        "foreground": "#e08080"
       }
     },
     {
@@ -688,7 +734,7 @@
         "source.json meta.structure.dictionary.json support.type.property-name.json"
       ],
       "settings": {
-        "foreground": "#ba8ef7"
+        "foreground": "#c194ff"
       }
     },
     {
@@ -720,7 +766,7 @@
       ],
       "settings": {
         "fontStyle": "bold",
-        "foreground": "#ba8ef7"
+        "foreground": "#c194ff"
       }
     },
     {
@@ -735,7 +781,7 @@
       ],
       "settings": {
         "fontStyle": "bold",
-        "foreground": "#ba8ef7"
+        "foreground": "#c194ff"
       }
     },
     {
@@ -772,7 +818,7 @@
         "string.other.link.description.title.markdown"
       ],
       "settings": {
-        "foreground": "#ba8ef7"
+        "foreground": "#c194ff"
       }
     },
     {
@@ -790,7 +836,7 @@
         "markup.raw.block"
       ],
       "settings": {
-        "foreground": "#ba8ef7"
+        "foreground": "#c194ff"
       }
     },
     {
@@ -874,7 +920,7 @@
         "support.type.object.module"
       ],
       "settings": {
-        "foreground": "#ba8ef7"
+        "foreground": "#c194ff"
       }
     },
     {
@@ -883,7 +929,7 @@
         "constant.language.boolean"
       ],
       "settings": {
-        "foreground": "#ba8ef7"
+        "foreground": "#c194ff"
       }
     },
     {
@@ -894,7 +940,7 @@
         // "meta.function-call.generic.python",
       ],
       "settings": {
-        "foreground": "#BA8EF7"
+        "foreground": "#c194ff"
       }
     }
   ],
@@ -902,19 +948,20 @@
     "*.typeHint": "#5f938d",
     // "typeHint": "#ffc363",
     "*.special-method": "#ee08cf",
-    "class.declaration": "#ff6a80",
+    "class.definition": "#ff6a80",
     // "class": "#ff6a80",
-    "property": "#bee0e2",
-    "method.declaration": "#ff806a",
+    "property": "#abb3b9",
+    "method.definition": { "foreground": "#d4dce4", "bold": true },
     // "method": "#ffa66a",
-    "class.decorator": "#89ddff",
-    "builtinConstant": "#89ddff",
+    "class.decorator": "#fa8edc",
+    "builtinConstant": "#ffa763",
     // "builtinConstant": "#FFA763",
     "variable.readonly": "#FFA763",
-    "*.decorator": "#89DDFF",
-    "function.declaration": "#FFEA6B",
-    "magicFunction.declaration": "#ff6a80",
-    "function.builtin": "#89DDFF",
+    "decorator": "#fa8edc",
+    "*.decorator": "#fa8edc",
+    "function.definition": { "foreground": "#d4dce4", "bold": true },
+    "magicFunction.definition": { "foreground": "#d4dce4", "bold": true },
+    "function.builtin": "#f6ed6f",
     "selfParameter": "#828588",
     // "function": "#FFEA6B",
   },

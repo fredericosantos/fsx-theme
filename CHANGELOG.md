@@ -4,6 +4,15 @@ All notable changes to the "fsx-theme" extension will be documented in this file
 
 Check [Keep a Changelog](http://keepachangelog.com/) for recommendations on how to structure this file.
 
-## [Unreleased]
+## [0.1.1]
+
+- new description and readme.
+
+## [0.1.0]
+
+- Red UI ramp, new syntax palette, git and source control graph colours.
+- Support for the new modern tab and activity bar colour keys.
+
+## [0.0.1]
 
 - Initial release

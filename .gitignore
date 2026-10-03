@@ -5,3 +5,9 @@
 .DS_Store
 2_classification_2.ipynb
 *.py
+git-states/
+!tools/*.py
+preview.html
+probe.html
+themes/probe-theme.json
+*.vsix

@@ -2,3 +2,12 @@
 .vscode-test/**
 .gitignore
 vsc-extension-quickstart.md
+tools/**
+preview.html
+probe.html
+git-states/**
+themes/probe-theme.json
+*.ipynb
+*.py
+*.vsix
+.DS_Store

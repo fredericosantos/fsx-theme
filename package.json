@@ -1,26 +1,33 @@
 {
-  "name": "fsx-theme",
-  "displayName": "fsx theme",
-  "publisher": "fsx",
-  "repository": {
-    "type": "git",
-    "url": "https://github.com/fredericosantos/fsx-copilot-theme"
-  },
-  "description": "",
-  "version": "0.0.1",
-  "engines": {
-    "vscode": "^1.83.0"
-  },
-  "categories": [
-    "Themes"
-  ],
-  "contributes": {
-    "themes": [
-      {
-        "label": "fsx theme",
-        "uiTheme": "vs-dark",
-        "path": "./themes/color-theme.json"
-      }
-    ]
-  }
+	"name": "fsx-theme",
+	"displayName": "fsx theme",
+	"publisher": "fsx",
+	"repository": {
+		"type": "git",
+		"url": "https://github.com/fredericosantos/fsx-copilot-theme"
+	},
+	"description": "dark, red accents, mostly optimized for python",
+	"version": "0.1.1",
+	"engines": {
+		"vscode": "^1.83.0"
+	},
+	"categories": [
+		"Themes"
+	],
+	"contributes": {
+		"themes": [
+			{
+				"label": "fsx theme",
+				"uiTheme": "vs-dark",
+				"path": "./themes/color-theme.json"
+			}
+		]
+	},
+	"keywords": [
+		"theme",
+		"dark",
+		"red",
+		"python"
+	],
+	"icon": "icon.png"
 }

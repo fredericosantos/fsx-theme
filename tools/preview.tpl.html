@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{{NAME}} — style guide</title>
+<style>
+:root{ {{VARS}};{{RAMPVARS}};--bt:{{BTVAR}} }
+{{SYN}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--sideBar-background);color:var(--editor-foreground);font:14px/1.5 "Ioskeley Mono","GeistMono Nerd Font Mono",ui-monospace,monospace}
+main{padding:32px 16px 80px}
+h1{font-size:22px;margin:0 0 4px;color:var(--quickInputList-focusForeground)}
+h2{font-size:16px;margin:48px 0 12px;padding-bottom:6px;border-bottom:1px solid #ffffff14;color:var(--quickInputList-focusForeground)}
+h3{font-size:13px;margin:24px 0 8px;color:var(--editorLineNumber-foreground);font-weight:600;text-transform:uppercase;letter-spacing:.06em}
+small{opacity:.6}
+p.note{color:var(--editorLineNumber-foreground);margin:0 0 12px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:8px}
+.sw{background:var(--editor-background);border:1px solid #ffffff10;border-radius:6px;padding:8px;display:grid;grid-template-columns:34px 1fr auto;gap:2px 8px;font-size:12px}
+.sw i{grid-row:span 2;width:34px;height:34px;border-radius:4px;border:1px solid #ffffff22}
+.sw b{font-weight:600}.sw u{text-decoration:none;color:var(--editorLineNumber-foreground)}
+.sw span{grid-column:2/4;color:var(--editorLineNumber-foreground);font-size:11px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.legend{display:flex;flex-wrap:wrap;gap:6px 16px;margin-top:12px;font-size:12px}.legend i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:6px}
+/* window mock */
+.win{border:1px solid #ffffff14;border-radius:8px;overflow:hidden;background:var(--editor-background)}
+.title{background:var(--titleBar-activeBackground);color:var(--titleBar-activeForeground);text-align:center;padding:6px;font-size:12px}
+.body{display:grid;grid-template-columns:44px 230px 1fr;min-height:430px}
+.act{background:var(--activityBar-background);display:flex;flex-direction:column;align-items:center;gap:14px;padding-top:12px;color:var(--activityBar-inactiveForeground)}
+.act .on{color:var(--activityBar-foreground);border-left:2px solid var(--activityBar-activeBorder);width:100%;text-align:center}
+.badge{background:var(--activityBarBadge-background);color:var(--activityBarBadge-foreground);border-radius:8px;font-size:10px;padding:0 5px}
+.side{background:var(--sideBar-background);color:var(--sideBar-foreground);font-size:13px}
+.row>.side{width:260px;border:1px solid #ffffff14;border-radius:6px;padding-bottom:6px}.side .hd{background:var(--sideBarSectionHeader-background);padding:4px 10px;font-size:11px;text-transform:uppercase;letter-spacing:.05em}
+.side .f{padding:2px 10px;display:flex;justify-content:space-between}.side .f.sel{background:var(--list-activeSelectionBackground)}
+.side .f em{font-style:normal;opacity:.9;font-size:11px}
+.main{display:flex;flex-direction:column;min-width:0}
+.tabs{background:var(--editorGroupHeader-tabsBackground);display:flex;font-size:12px}
+.tab{padding:6px 14px;background:var(--tab-inactiveBackground);color:var(--editorLineNumber-foreground)}
+.tab.on{background:var(--tab-activeBackground);color:var(--tab-activeForeground);border-top:1px solid var(--tab-activeBorderTop)}
+.ed{display:grid;grid-template-columns:auto 1fr;font-size:13px;line-height:1.6;padding:8px 0;overflow:visible;position:relative}
+.ln{padding:0 14px;text-align:right;color:var(--editorLineNumber-foreground)}.ln .a{color:var(--editorLineNumber-activeForeground)}
+pre{margin:0;font:inherit;background-image:linear-gradient(var(--editorIndentGuide-background1),var(--editorIndentGuide-background1));background-size:1px 100%;background-repeat:no-repeat;background-position:4ch 0}
+.panel{border-top:1px solid #ffffff14;background:var(--editor-background);font-size:13px}
+.ptabs{display:flex;gap:18px;padding:6px 14px;font-size:11px;text-transform:uppercase;letter-spacing:.05em;color:var(--panelTitle-inactiveForeground)}
+.ptabs .on{color:var(--panelTitle-activeForeground);border-bottom:1px solid var(--panelTitle-activeBorder)}
+.term{padding:4px 14px 12px}
+.status{background:var(--statusBar-background);color:var(--statusBar-foreground);display:flex;gap:16px;padding:3px 12px;font-size:12px}
+.status .dbg{background:var(--statusBar-debuggingBackground);color:var(--statusBar-debuggingForeground);padding:0 8px}
+.status .nof{background:var(--statusBar-noFolderBackground);color:var(--statusBar-noFolderForeground);padding:0 8px}
+.hl-sel{background:var(--editor-selectionBackground)}.hl-find{background:var(--editor-findMatchBackground)}.hl-find2{background:var(--editor-findMatchHighlightBackground)}
+.hl-word{background:var(--editor-wordHighlightBackground)}.hl-br{background:var(--editorBracketMatch-background);outline:1px solid var(--editorBracketMatch-border)}
+.hl-inact{background:var(--editor-inactiveSelectionBackground)}.cur{background:var(--editorCursor-foreground);color:var(--editorCursor-background)}
+.ghost{color:var(--editorGhostText-foreground)}.inlay{color:var(--editorInlayHint-foreground);font-size:.9em}
+.row{display:flex;flex-wrap:wrap;gap:16px;align-items:flex-start}
+.box{background:var(--editorWidget-background);border:1px solid var(--editorWidget-border);border-radius:4px;padding:8px;font-size:13px}
+.btn{display:inline-block;background:var(--button-background);color:var(--button-foreground);padding:3px 12px;border-radius:2px;margin-right:6px}
+.btn.alt{background:var(--extensionButton-prominentBackground);color:var(--extensionButton-prominentForeground)}
+.inp{background:var(--input-background);border:1px solid var(--focusBorder);padding:2px 8px;display:inline-block;min-width:140px}
+.sug{background:var(--editorSuggestWidget-background);border:1px solid var(--editorSuggestWidget-border);width:240px;font-size:13px}
+.sug div{padding:2px 8px}.sug .s{background:var(--editorSuggestWidget-selectedBackground);color:var(--editorSuggestWidget-selectedForeground)}.sug b{color:var(--editorSuggestWidget-highlightForeground)}
+.hov{background:var(--editorHoverWidget-background);border:1px solid var(--editorHoverWidget-border);color:var(--editorHoverWidget-foreground);padding:6px 10px;width:260px;font-size:13px}.hov b{color:var(--editorHoverWidget-highlightForeground)}
+.qi{background:var(--quickInput-background);color:var(--quickInput-foreground);width:260px;font-size:13px;border:1px solid #ffffff14}.qi div{padding:3px 10px}.qi .s{background:var(--quickInputList-focusBackground);color:var(--quickInputList-focusForeground)}
+.prog{height:3px;background:var(--welcomePage-progress-background);width:200px}.prog i{display:block;height:100%;width:60%;background:var(--progressBar-background)}
+.tile{background:var(--welcomePage-tileBackground);border:1px solid var(--welcomePage-tileBorder);padding:8px 12px;width:200px}
+a{color:var(--textLink-foreground)}
+table.st{border-collapse:collapse;width:100%;font-size:13px}table.st td{padding:3px 10px;border-bottom:1px solid #ffffff0d}
+.steps{display:flex;gap:10px;flex-wrap:wrap}.steps div{display:grid;grid-template-columns:48px auto;gap:0 10px;background:var(--editor-background);border:1px solid #ffffff10;border-radius:6px;padding:8px 12px}.steps i{grid-row:span 3;width:48px;height:36px;border-radius:4px}.steps span{color:var(--editorLineNumber-foreground);font-size:12px}
+.sl{grid-column:1/-1;padding-left:80px;white-space:nowrap;display:flex;gap:16px;align-items:center;font-size:11px;color:var(--editorLineNumber-foreground)}.sl label{display:flex;gap:4px;align-items:center}.sl input{width:140px;accent-color:var(--button-background)}.sl output{width:2.2em;text-align:right;color:var(--editor-foreground)}#copy{margin:0 0 8px;background:var(--button-background);color:var(--button-foreground);border:0;border-radius:2px;padding:4px 12px;font:inherit;cursor:pointer}
+.rrs{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}.rrs div{flex:1 0 110px;padding:14px 10px;border-radius:6px;display:flex;flex-direction:column;font-size:12px}.rrs div b{font-size:15px}.rrs.mock span{padding:6px 12px;border-radius:4px;font-size:13px}
+.gbs{display:flex;flex-wrap:wrap;gap:12px}.gb{display:flex;flex-direction:column;gap:2px}.gb span{padding:3px 14px;border-radius:999px;font-size:13px;font-weight:600;display:inline-block}.gb small{color:var(--editorLineNumber-foreground);font-size:11px}.btn2{background:var(--button-background);color:var(--button-foreground);border:0;border-radius:2px;padding:4px 12px;font:inherit;cursor:pointer}
+.cn{display:grid;gap:6px}.cnr{display:grid;grid-template-columns:70px 150px 60px 190px minmax(120px,1fr) auto;gap:10px;align-items:center;background:var(--editor-background);border:1px solid #ffffff10;border-radius:6px;padding:6px 10px;font-size:13px}.cnr .sp{display:flex}.cnr .sp i{width:30px;height:26px;display:block}.cnr .sp i:first-child{border-radius:4px 0 0 4px}.cnr .sp i:last-child{border-radius:0 4px 4px 0}.cnr .src{color:var(--editorLineNumber-foreground);font-size:11px}.cnr em{font-style:normal;color:var(--editorLineNumber-foreground);font-size:12px}.cnr u{text-decoration:none;color:var(--editorLineNumber-foreground);font-size:11px}
+.fams{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:10px}.fam{background:var(--editor-background);border:1px solid #ffffff10;border-radius:6px;padding:10px 12px}.fam b{color:var(--quickInputList-focusForeground)}.fam p{margin:2px 0 8px;color:var(--editorLineNumber-foreground);font-size:12px}.lw{display:inline-block;margin-right:14px}.lw i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:6px}
+table.st th{text-align:left;color:var(--editorLineNumber-foreground);font-weight:400;padding:3px 10px}.cmp{flex-wrap:nowrap;overflow-x:auto;padding-bottom:10px}.cmp>div{flex:1 0 auto}.cmp pre{padding:12px 16px;font-size:13px;line-height:1.6;overflow:visible;background-image:none}.same{color:var(--editorLineNumber-foreground)}
+table.st td i{display:inline-block;width:12px;height:12px;vertical-align:-1px;margin-right:6px}
+table.st i{display:block;width:18px;height:18px;border-radius:3px;border:1px solid #ffffff22}table.st .shr{color:var(--statusBar-debuggingBackground);font-size:12px}
+.ansi{display:grid;grid-template-columns:repeat(8,1fr);gap:6px}.ansi div{height:44px;border:1px dashed #ffffff30;border-radius:4px;display:flex;align-items:center;justify-content:center;color:var(--editorLineNumber-foreground);font-size:11px}
+.warn{border-left:3px solid var(--statusBar-debuggingBackground);background:var(--editor-background);padding:10px 14px;margin-bottom:8px;font-size:12px}
+.warn i{display:inline-block;width:12px;height:12px;border-radius:2px;margin-right:8px;vertical-align:-1px}
+</style></head><body><main>
+<h1>{{NAME}} — style guide</h1>
+<p class="note">Generated from <code>themes/color-theme.json</code> by <code>tools/preview.py</code>. Every colour on this page is read from the theme.</p>
+
+<h2>Colour language</h2>
+<p class="note">Hue says what a thing is; brightness says how active it is. Nine families, {{NFAM}} colours.</p>
+{{LANG}}
+
+<h2>Syntax: before / after / cyberpunk</h2>
+{{SYNCMP}}
+
+<h2>Picks: reference colours + sliders</h2>
+{{TAKE2}}
+
+<h2>Proposed C: CP77 UI (red, cyan, amber)</h2>
+{{UISEC}}
+
+<h2>UI red ramp</h2>
+{{RAMP2}}
+
+<h2>Reds</h2>
+{{REDS2}}
+
+<h2>Source control graph badges</h2>
+{{GRAPH2}}
+
+<h2>Git colours</h2>
+{{GIT}}
+
+<h2>Window</h2>
+<div class="win">
+ <div class="title">preview.py — project — {{NAME}}</div>
+ <div class="body">
+  <div class="act"><div class="on">▤</div><div>⌕</div><div>⑂ <span class="badge">3</span></div><div>⚙</div></div>
+  <div class="side">
+   <div class="hd">Explorer · git states</div>
+   <div class="f sel"><span>unchanged.py</span><em>selected</em></div>
+   <div class="f" style="color:var(--gitDecoration-addedResourceForeground)"><span>added.py</span><em>A</em></div>
+   <div class="f" style="color:var(--gitDecoration-modifiedResourceForeground)"><span>modified.py</span><em>M</em></div>
+   <div class="f" style="color:var(--gitDecoration-stageModifiedResourceForeground)"><span>stage_modified.py</span><em>M</em></div>
+   <div class="f" style="color:var(--gitDecoration-untrackedResourceForeground)"><span>untracked.py</span><em>U</em></div>
+   <div class="f" style="color:var(--gitDecoration-ignoredResourceForeground)"><span>ignored.log</span><em>I</em></div>
+   <div class="f" style="color:var(--gitDecoration-conflictingResourceForeground)"><span>conflicting.py</span><em>C</em></div>
+   <div class="f" style="color:var(--gitDecoration-submoduleResourceForeground)"><span>submodule/</span><em>S</em></div>
+   <div class="f" style="color:var(--gitDecoration-renamedResourceForeground)"><span>renamed.py</span><em>R</em></div>
+   <div class="f" style="color:var(--gitDecoration-deletedResourceForeground)"><span>deleted.py</span><em>D</em></div>
+   <div class="f" style="color:var(--gitDecoration-stageDeletedResourceForeground)"><span>stage_deleted.py</span><em>D</em></div>
+  </div>
+  <div class="main">
+   <div class="tabs"><div class="tab on">trial.py</div><div class="tab">utils.py</div><div class="tab">README.md</div></div>
+   <div class="ed"><div class="ln">{{NUMS}}</div><pre>{{CODE}}</pre></div>
+   <div class="panel"><div class="ptabs"><span>Problems</span><span class="on">Terminal</span><span>Output</span></div>
+    <div class="term"><span class="str">fsx@server</span><span class="plain">:</span><span class="param">~/proj</span><span class="plain">$</span> uv run pytest<br>ANSI colours are not defined yet — see below.</div></div>
+  </div>
+ </div>
+ <div class="status"><span class="nof">no folder</span><span class="dbg">debugging</span><span>main*</span><span>Ln 12, Col 8</span><span>Python</span></div>
+</div>
+<div class="legend">{{LEGEND}}</div>
+
+<h2>Editor states</h2>
+<p class="note">Strongest to weakest: selection, find match, other matches, inactive selection, word highlight. Inactive selection is the same blue as the selection, fainter.</p>
+<h3>Current</h3>
+<div class="win"><div class="ed" style="grid-template-columns:1fr;padding:12px 16px"><pre style="background:none">
+<span class="hl-sel">selection</span>  <span class="hl-inact">inactive selection</span>  <span class="hl-find">find match</span>  <span class="hl-find2">other matches</span>  <span class="hl-word">word highlight</span>
+bracket match: <span class="hl-br">(</span>x<span class="hl-br">)</span>   cursor: <span class="cur">x</span>   ghost text: <span class="plain">return</span><span class="ghost"> total / len(xs)</span>   inlay hint: <span class="plain">f(</span><span class="inlay">seed:</span> <span class="num">3</span><span class="plain">)</span>
+link: <a href="#">https://example.com</a>
+</pre></div></div>
+<h3>Proposed A: blue selection</h3>
+<div style="{{PROPVARS}}"><div class="win"><div class="ed" style="grid-template-columns:1fr;padding:12px 16px"><pre style="background:none">
+<span class="hl-sel">selection</span>  <span class="hl-inact">inactive selection</span>  <span class="hl-find">find match</span>  <span class="hl-find2">other matches</span>  <span class="hl-word">word highlight</span>
+bracket match: <span class="hl-br">(</span>x<span class="hl-br">)</span>   cursor: <span class="cur">x</span>   ghost text: <span class="plain">return</span><span class="ghost"> total / len(xs)</span>   inlay hint: <span class="plain">f(</span><span class="inlay">seed:</span> <span class="num">3</span><span class="plain">)</span>
+link: <a href="#">https://example.com</a>
+</pre></div></div></div>
+<p class="note" style="margin-top:8px">{{PROPCHANGES}}</p>
+
+<h3>Proposed B: red selection</h3>
+<div style="{{PROPVARSB}}"><div class="win"><div class="ed" style="grid-template-columns:1fr;padding:12px 16px"><pre style="background:none">
+<span class="hl-sel">selection</span>  <span class="hl-inact">inactive selection</span>  <span class="hl-find">find match</span>  <span class="hl-find2">other matches</span>  <span class="hl-word">word highlight</span>
+bracket match: <span class="hl-br">(</span>x<span class="hl-br">)</span>   cursor: <span class="cur">x</span>   ghost text: <span class="plain">return</span><span class="ghost"> total / len(xs)</span>   inlay hint: <span class="plain">f(</span><span class="inlay">seed:</span> <span class="num">3</span><span class="plain">)</span>
+link: <a href="#">https://example.com</a>
+</pre></div></div></div>
+<p class="note" style="margin-top:8px">{{PROPCHANGESB}}</p>
+
+<h2>Widgets</h2>
+<div class="row">
+ <div class="sug"><div class="s"><b>sc</b>ore</div><div><b>sc</b>ale</div><div>total</div></div>
+ <div class="hov"><b>score</b>(xs: list[float]) → float<br>Mean of xs × 0.5.</div>
+ <div class="qi"><div>&gt; Go to file…</div><div class="s">trial.py</div><div>utils.py</div></div>
+ <div class="box"><span class="btn">Commit</span><span class="btn alt">Install</span><br><br><span class="inp">search…</span><br><br><div class="prog"><i></i></div></div>
+ <div class="tile">Welcome tile</div>
+</div>
+
+<h2>ANSI terminal palette</h2>
+<p class="note">Not defined in the theme. 16 slots to design.</p>
+<div class="ansi">
+ <div>0 black</div><div>1 red</div><div>2 green</div><div>3 yellow</div><div>4 blue</div><div>5 magenta</div><div>6 cyan</div><div>7 white</div>
+ <div>8 br black</div><div>9 br red</div><div>10 br green</div><div>11 br yellow</div><div>12 br blue</div><div>13 br magenta</div><div>14 br cyan</div><div>15 br white</div>
+</div>
+
+{{ODDSEC}}
+
+<h2>Palette</h2>
+<p class="note">Contrast is against the editor background (WCAG ratio; 4.5:1 is the text threshold).</p>
+{{PALETTE}}
+</main><script>
+const hex=(h,s,l)=>{s/=100;l/=100;const a=s*Math.min(l,1-l),f=n=>{const k=(n+h/30)%12;return Math.round(255*(l-a*Math.max(-1,Math.min(k-3,9-k,1)))).toString(16).padStart(2,'0')};return '#'+f(0)+f(8)+f(4)};
+document.querySelectorAll('.cnr[data-roles]').forEach(r=>{
+  const v=()=>[...r.querySelectorAll('input')].map(i=>+i.value);
+  r.querySelectorAll('input').forEach(i=>i.addEventListener('input',()=>{
+    i.nextElementSibling.value=i.value;const c=hex(...v());
+    r.querySelector('.cur').style.background=c;r.querySelector('.curhex').textContent=c;
+    r.dataset.hex=c;
+    r.dataset.roles.split(',').forEach(k=>r.dataset.panes.split(',').forEach(p=>document.documentElement.style.setProperty(`--${p}-${k}`,c)));
+  }));
+});
+document.getElementById('copy').onclick=()=>{
+  const o={};document.querySelectorAll('.cnr[data-roles]').forEach(r=>{o[r.querySelector('b').textContent]=r.querySelector('.curhex').textContent});
+  navigator.clipboard.writeText(JSON.stringify(o,null,1));
+};
+</script></body></html>
