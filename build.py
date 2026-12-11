@@ -300,7 +300,7 @@ CLAUDE_CODE = {
     "promptBorder": "border-strong", "promptBorderShimmer": "foreground",
     "planMode": "secondary", "autoAccept": "color.violet.400", "bashBorder": "color.pink.400",
     "ide": "color.blue.400", "fastMode": "color.orange.400", "fastModeShimmer": "color.yellow.300",
-    "userMessageBackground": "color.red.900", "userMessageBackgroundHover": "color.red.800",
+    "userMessageBackground": "color.red.700", "userMessageBackgroundHover": "color.red.600",
     "bashMessageBackgroundColor": "surface-raised", "memoryBackgroundColor": "surface-raised",
     "selectionBg": "selection", "composerSidebarBackground": "surface",
     "rate_limit_fill": "primary", "rate_limit_empty": "surface-raised",
