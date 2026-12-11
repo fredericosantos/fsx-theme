@@ -10,7 +10,7 @@ tokens/                     design tokens, W3C DTCG format 2025.10
   semantic.tokens.json      what a colour is for: background, foreground, primary, chart.*, terminal.*
   modes/<mode>.tokens.json  variants that replace semantic tokens in place
 build.py                    writes dist/ from tokens/ (stdlib Python)
-dist/                       generated: terminal/, css/, matplotlib/, plotly/, preview/
+dist/                       generated: terminal/, css/, json/, matplotlib/, plotly/, preview/
 vscode/                     the VS Code extension (published as fsx.fsx-theme), hand-tuned
 ```
 

@@ -276,12 +276,18 @@ i{{display:inline-block;width:18px;height:18px;border-radius:3px;margin-right:6p
 """
 
 
+def flat_json(t: dict[str, Color]) -> str:
+    """{semantic token: CSS colour} for code consumers (fsgp vendors dist/json/sith.json)."""
+    return json.dumps({p: c.rgba() for p, c in semantic(t).items()}, indent=2) + "\n"
+
+
 def outputs(modes: dict[str, dict[str, Color]]) -> dict[str, str]:
     out = {f"{DIST}/terminal/fsx": ghostty(modes["default"]), f"{DIST}/preview/index.html": preview(modes)}
     for m, t in modes.items():
         out[f"{DIST}/css/{m}.css"] = css(m, t)
         out[f"{DIST}/matplotlib/{m}.mplstyle"] = mplstyle(m, t)
         out[f"{DIST}/plotly/{m}.json"] = plotly(m, t)
+        out[f"{DIST}/json/{m}.json"] = flat_json(t)
     return out
 
 
