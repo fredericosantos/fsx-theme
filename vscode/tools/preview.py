@@ -73,6 +73,7 @@ for h, keys in sorted(use.items(), key=lambda kv: -lum(kv[0])):
 palette = ''.join(f'<h3>{g} <small>{len(v)}</small></h3><div class="grid">{"".join(v)}</div>'
                   for g, v in (('Surfaces', groups.get('Surfaces', [])), ('UI foreground, borders, accents', groups['UI foreground, borders, accents']), ('Syntax', groups['Syntax'])))
 
+# Hand-coloured copy of examples/preview_sample.py; open that file in VS Code to compare.
 code0 = '''<span class="com"># Trial runner — scores one seed.</span>
 <span class="kw">from</span> <span class="plain">dataclasses</span> <span class="kw">import</span> <span class="plain">dataclass</span>
 
