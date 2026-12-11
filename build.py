@@ -292,7 +292,7 @@ CLAUDE_CODE = {
     "claude": "primary", "claudeShimmer": "color.red.400",
     "text": "terminal.foreground", "inverseText": "color.gray.950",
     "inactive": "foreground-muted", "inactiveShimmer": "foreground",
-    "subtle": "border-strong", "suggestion": "secondary",
+    "subtle": "border-strong", "suggestion": "color.coral.300",  # slash commands, picker highlight
     "permission": "secondary", "permissionShimmer": "color.cyan.300",  # also inline `code` in replies
     "remember": "color.violet.400",
     "success": "color.green.400", "error": "color.coral.400",
@@ -300,7 +300,7 @@ CLAUDE_CODE = {
     "promptBorder": "border-strong", "promptBorderShimmer": "foreground",
     "planMode": "secondary", "autoAccept": "color.violet.400", "bashBorder": "color.pink.400",
     "ide": "color.blue.400", "fastMode": "color.orange.400", "fastModeShimmer": "color.yellow.300",
-    "userMessageBackground": "surface-raised", "userMessageBackgroundHover": "border",
+    "userMessageBackground": "color.red.900", "userMessageBackgroundHover": "color.red.800",
     "bashMessageBackgroundColor": "surface-raised", "memoryBackgroundColor": "surface-raised",
     "selectionBg": "selection", "composerSidebarBackground": "surface",
     "rate_limit_fill": "primary", "rate_limit_empty": "surface-raised",
