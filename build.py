@@ -291,7 +291,7 @@ def mix(fg: Color, bg: Color, share: float) -> str:
 CLAUDE_CODE = {
     "claude": "primary", "claudeShimmer": "color.red.400",
     "text": "terminal.foreground", "inverseText": "color.gray.950",
-    "inactive": "foreground-muted", "inactiveShimmer": "foreground",
+    "inactive": "foreground", "inactiveShimmer": "foreground-strong",
     "subtle": "border-strong", "suggestion": "color.coral.300",  # slash commands, picker highlight
     "permission": "secondary", "permissionShimmer": "color.cyan.300",  # also inline `code` in replies
     "remember": "color.violet.400",
