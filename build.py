@@ -293,7 +293,7 @@ CLAUDE_CODE = {
     "text": "terminal.foreground", "inverseText": "color.gray.950",
     "inactive": "foreground-muted", "inactiveShimmer": "foreground",
     "subtle": "border-strong", "suggestion": "secondary",
-    "permission": "color.blue.400", "permissionShimmer": "color.blue.300",
+    "permission": "secondary", "permissionShimmer": "color.cyan.300",  # also inline `code` in replies
     "remember": "color.violet.400",
     "success": "color.green.400", "error": "color.coral.400",
     "warning": "color.yellow.400", "warningShimmer": "color.yellow.300", "merged": "color.violet.400",
