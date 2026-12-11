@@ -116,6 +116,8 @@
     "quickInput.foreground": "#abb3b9",
     "quickInputList.focusBackground": "#1a1d25",
     "quickInputList.focusForeground": "#d4dce4",
+    "list.highlightForeground": "#c76b6b",
+    "list.focusHighlightForeground": "#c76b6b",
     "list.hoverBackground": "#1a1d25",
     "list.activeSelectionBackground": "#1a1d25",
     "list.focusBackground": "#1a1d25",
@@ -159,6 +161,22 @@
     // Deleted Resource: Delete a file that is tracked by git but do not commit the deletion yet.
     "gitDecoration.stageDeletedResourceForeground": "#ff6a80",
     // Staged Deleted Resource: After deleting a tracked file, stage the deletion but do not commit yet.
+    // DIFF: line fills are the git colours at low alpha over the editor background; changed text is the same hue, stronger.
+    "diffEditor.insertedLineBackground": "#5bec9510",
+    "diffEditor.insertedTextBackground": "#5bec9530",
+    "diffEditor.removedLineBackground": "#e0808010",
+    "diffEditor.removedTextBackground": "#e0808030",
+    "diffEditorGutter.insertedLineBackground": "#5bec9520",
+    "diffEditorGutter.removedLineBackground": "#e0808020",
+    "diffEditor.diagonalFill": "#ffffff10",
+    "diffEditorOverview.insertedForeground": "#5bec9580",
+    "diffEditorOverview.removedForeground": "#e0808080",
+    "editorGutter.addedBackground": "#0ecee6",
+    "editorGutter.modifiedBackground": "#e0b070",
+    "editorGutter.deletedBackground": "#e08080",
+    "minimapGutter.addedBackground": "#0ecee6",
+    "minimapGutter.modifiedBackground": "#e0b070",
+    "minimapGutter.deletedBackground": "#e08080",
     // GITLENS
     // "gitlens.decorations.addedForegroundColor": "#ff0000",
     // "gitlens.decorations.modifiedForegroundColor": "#ff0000",
