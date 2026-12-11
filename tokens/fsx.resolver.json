@@ -1,0 +1,51 @@
+{
+  "$schema": "https://www.designtokens.org/schemas/2025.10/resolver.json",
+  "name": "fsx",
+  "version": "2025.10",
+  "description": "fsx colour system. One base set; the \"mode\" modifier replaces semantic tokens per surface.",
+  "sets": {
+    "base": {
+      "description": "Primitives and the default semantic tokens.",
+      "sources": [
+        {
+          "$ref": "primitives.tokens.json"
+        },
+        {
+          "$ref": "semantic.tokens.json"
+        }
+      ]
+    }
+  },
+  "modifiers": {
+    "mode": {
+      "description": "Surface variant. Each context overrides semantic tokens in place.",
+      "contexts": {
+        "default": [],
+        "sith": [
+          {
+            "$ref": "modes/sith.tokens.json"
+          }
+        ],
+        "site": [
+          {
+            "$ref": "modes/site.tokens.json"
+          }
+        ],
+        "print": [
+          {
+            "$ref": "modes/print.tokens.json"
+          }
+        ]
+      },
+      "default": "default"
+    }
+  },
+  "resolutionOrder": [
+    {
+      "$ref": "#/sets/base"
+    },
+    {
+      "$ref": "#/modifiers/mode"
+    }
+  ]
+}

@@ -1,0 +1,147 @@
+{
+  "$description": "fsx semantic colours: what a colour is for. The default mode; files in modes/ replace some of them.",
+  "$type": "color",
+  "background": {
+    "$value": "{color.gray.900}",
+    "$description": "page / editor background"
+  },
+  "surface": {
+    "$value": "{color.gray.950}",
+    "$description": "panels, cards"
+  },
+  "surface-raised": {
+    "$value": "{color.gray.800}"
+  },
+  "border": {
+    "$value": "{color.gray.800}"
+  },
+  "border-strong": {
+    "$value": "{color.gray.600}"
+  },
+  "foreground": {
+    "$value": "{color.gray.300}",
+    "$description": "body text"
+  },
+  "foreground-strong": {
+    "$value": "{color.gray.200}",
+    "$description": "headings"
+  },
+  "foreground-muted": {
+    "$value": "{color.gray.500}",
+    "$description": "labels, captions"
+  },
+  "foreground-subtle": {
+    "$value": "{color.gray.600}"
+  },
+  "primary": {
+    "$value": "{color.red.600}",
+    "$description": "primary hue: branding, warnings, \"down\""
+  },
+  "primary-muted": {
+    "$value": "{color.red.700}"
+  },
+  "primary-subtle": {
+    "$value": "{color.red.900}"
+  },
+  "secondary": {
+    "$value": "{color.cyan.500}",
+    "$description": "secondary hue: code, verdicts, \"up\""
+  },
+  "selection": {
+    "$value": "{color.red.700}"
+  },
+  "cursor": {
+    "$value": "{color.gray.300}"
+  },
+  "chart": {
+    "1": {
+      "$value": "{color.cyan.500}"
+    },
+    "2": {
+      "$value": "{color.coral.400}"
+    },
+    "3": {
+      "$value": "{color.orange.400}"
+    },
+    "4": {
+      "$value": "{color.violet.400}"
+    },
+    "$description": "Plots. Draft in the default mode: no plot uses it yet.",
+    "background": {
+      "$value": "{color.gray.900}",
+      "$description": "figure / paper"
+    },
+    "plot": {
+      "$value": "{color.gray.950}",
+      "$description": "plot area"
+    },
+    "grid": {
+      "$value": "{color.gray.800}"
+    }
+  },
+  "terminal": {
+    "$description": "Ghostty / Rex. Values are the ones live in Rex.",
+    "foreground": {
+      "$value": "{color.gray.100}"
+    },
+    "cursor": {
+      "$value": "{color.gray.250}"
+    },
+    "cursor-text": {
+      "$value": "{color.gray.900}"
+    },
+    "selection-foreground": {
+      "$value": "{color.gray.300}"
+    },
+    "ansi": {
+      "black": {
+        "$value": "{color.gray.800}"
+      },
+      "red": {
+        "$value": "{color.coral.300}"
+      },
+      "green": {
+        "$value": "{color.green.400}"
+      },
+      "yellow": {
+        "$value": "{color.yellow.400}"
+      },
+      "blue": {
+        "$value": "{color.blue.400}"
+      },
+      "magenta": {
+        "$value": "{color.violet.400}"
+      },
+      "cyan": {
+        "$value": "{color.cyan.500}"
+      },
+      "white": {
+        "$value": "{color.gray.300}"
+      },
+      "bright-black": {
+        "$value": "{color.gray.600}"
+      },
+      "bright-red": {
+        "$value": "{color.coral.400}"
+      },
+      "bright-green": {
+        "$value": "{color.green.300}"
+      },
+      "bright-yellow": {
+        "$value": "{color.yellow.300}"
+      },
+      "bright-blue": {
+        "$value": "{color.blue.300}"
+      },
+      "bright-magenta": {
+        "$value": "{color.pink.400}"
+      },
+      "bright-cyan": {
+        "$value": "{color.cyan.300}"
+      },
+      "bright-white": {
+        "$value": "{color.gray.200}"
+      }
+    }
+  }
+}
