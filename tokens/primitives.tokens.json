@@ -147,6 +147,18 @@
         },
         "$description": "THE accent: indicators, buttons, selected items"
       },
+      "650": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.6392,
+            0.2471,
+            0.2471
+          ],
+          "hex": "#a33f3f"
+        },
+        "$description": "your messages in Claude Code"
+      },
       "700": {
         "$value": {
           "colorSpace": "srgb",
