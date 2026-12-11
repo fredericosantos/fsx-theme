@@ -189,6 +189,22 @@ def hsl(h):
     r, g, b = [int(h[i:i + 2], 16) / 255 for i in (1, 3, 5)]
     hh, l, sat = colorsys.rgb_to_hls(r, g, b)
     return hh * 360, sat, l
+DIFF = [('', '', r'\item 30 runs of each method on each dataset'), ('-', 'removed', r'\item up to 6 hours per run to tune the'),
+        ('-', 'removed', r'set<mark>, over a series of trials;</mark>'), ('+', 'inserted', r'\item <mark>one hyperparameter search space</mark> per'),
+        ('+', 'inserted', r'\item <mark>up to 6 hours per run to tune the</mark>'), ('', '', r'\item a \emph{final fit} of up to 1 hour')]
+GUT = {'inserted': 'added', 'removed': 'deleted'}
+drows = ''.join(f'<div class="{k}" style="display:flex;background:var(--diffEditor-{k}LineBackground,none)"><b style="width:4px;background:var(--editorGutter-{GUT.get(k, "x")}Background,none)"></b>'
+                f'<span style="width:28px;text-align:center;color:#66717b">{sg}</span><code style="white-space:pre;color:{S["plain"]}">{t}</code></div>' for sg, k, t in DIFF)
+def diffrow(k):
+    h = C[f'diffEditor.{k}Background']
+    hh, sa, li = hsl(h[:7])
+    ctrl = ''.join(f'<label>{nm}<input type="range" data-k="{kk}" min="0" max="{mx}" value="{v:.0f}"><output>{v:.0f}</output></label>'
+                   for nm, kk, mx, v in (('H', 'h', 360, hh), ('S', 's', 100, sa * 100), ('L', 'l', 100, li * 100), ('A', 'a', 100, int(h[7:], 16) / 2.55)))
+    return (f'<div class="cnr" data-roles="{k}Background" data-panes="diffEditor"><span class="sp"><i class="cur" style="background:{h}"></i></span>'
+            f'<b style="grid-column:2/5">diffEditor.{k}Background</b><span><span class="curhex">{h}</span></span><em></em><u></u><div class="sl">{ctrl}</div></div>')
+diffcmp = ('<style>.inserted mark{background:var(--diffEditor-insertedTextBackground)}.removed mark{background:var(--diffEditor-removedTextBackground)}.win mark{color:inherit}</style>'
+           f'<div class="win" style="padding:8px 0;font-size:13px;line-height:1.7"><pre style="background:none;margin:0">{drows}</pre></div>'
+           '<div class="cn" style="margin-top:12px">' + ''.join(diffrow(k) for k in ('insertedLine', 'insertedText', 'removedLine', 'removedText')) + '</div>')
 TARGET = {  # canon name -> (roles, panes)
     'CP2077 yellow': (['builtin', 'magic'], ['cp']), 'CP2077 cyan': (['param'], ['cp']), 'CP2077 red': (['cls'], ['af', 'cp']),
     'Builtin types': (['hint'], ['af', 'cp']), 'Decorators': (['deco', 'esc'], ['af', 'cp']),
@@ -366,7 +382,9 @@ KEY_GROUPS = [
     ('Ghost text, placeholders, inlay hints: dimmed text colour, not purple', ['editorGhostText.', 'editorInlayHint.']),
     ('Activity bar badge: cyan, so it stands out on the red selected item', ['activityBarBadge.']),
     ('Terminal ANSI palette: 16 colours from the language (also in the Ghostty config)', ['terminal.ansi']),
+    ('Matched letters in the command palette and lists: Red4 (5.3:1), not the default blue', ['list.highlightForeground', 'list.focusHighlightForeground']),
     ('Git file states: one hue each, staged brighter than unstaged', ['gitDecoration.']),
+    ('Diff: added = git added mint, removed = git deleted soft red, at low alpha; gutter bars use the solid colour', ['diffEditor', 'editorGutter.', 'minimapGutter.']),
 ]
 rows = ''
 for r in theme['tokenColors']:
@@ -400,7 +418,7 @@ ansi_demo = ('<div class="win"><pre style="padding:12px 16px;font-size:13px;line
 ansi_html = '<p class="note">The same 16 colours are in the theme (terminal.ansi*) and in the Ghostty config (palette = 0..15). Normal colours use the language colours; bright ones are lighter or more vivid.</p><div class="asws">' + ansi_sw + '</div>' + ansi_demo
 
 page = (root / 'tools/preview.tpl.html').read_text()
-for k, v in dict(VARS=vars_css, SYN=syn_css + cmp_css, SYNCMP=syncmp, LANG=lang, TAKE2=take2, ANSI=ansi_html, RULES=rules, TEX2=tex2, TXCSS=tx_css, GRAPH2=graph2, BTVAR=BT, RAMP2=ramp2, RAMPVARS=ramp_vars, UISEC=uisec, PROPVARS=propvars, PROPVARSB=propvarsb, PROPCHANGESB=propchangesb, PROPCHANGES=propchanges, REDS2=reds2, ODDSEC=('<h2>Review: odd colours</h2>' + oddhtml) if 'warn' in oddhtml else '', NFAM=str(len({v for k, v in AFTER.items() if k != 'magic'})), PALETTE=palette, CODE=code, NUMS=nums, LEGEND=legend, ODD=oddhtml, GIT=gitcmp, STRUCT=struct,
+for k, v in dict(VARS=vars_css, SYN=syn_css + cmp_css, SYNCMP=syncmp, LANG=lang, TAKE2=take2, ANSI=ansi_html, RULES=rules, TEX2=tex2, TXCSS=tx_css, GRAPH2=graph2, BTVAR=BT, RAMP2=ramp2, RAMPVARS=ramp_vars, UISEC=uisec, PROPVARS=propvars, PROPVARSB=propvarsb, PROPCHANGESB=propchangesb, PROPCHANGES=propchanges, REDS2=reds2, ODDSEC=('<h2>Review: odd colours</h2>' + oddhtml) if 'warn' in oddhtml else '', NFAM=str(len({v for k, v in AFTER.items() if k != 'magic'})), PALETTE=palette, CODE=code, NUMS=nums, LEGEND=legend, ODD=oddhtml, GIT=gitcmp + diffcmp, STRUCT=struct,
                  NAME=theme['name']).items():
     page = page.replace('{{' + k + '}}', v)
 import re as _re
