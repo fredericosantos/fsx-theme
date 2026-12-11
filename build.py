@@ -281,8 +281,56 @@ def flat_json(t: dict[str, Color]) -> str:
     return json.dumps({p: c.rgba() for p, c in semantic(t).items()}, indent=2) + "\n"
 
 
+def mix(fg: Color, bg: Color, share: float) -> str:
+    """fg at `share` opacity over bg, as opaque #rrggbb (Claude Code takes no alpha)."""
+    a, b = (tuple(int(c.hex[i : i + 2], 16) for i in (1, 3, 5)) for c in (fg, bg))
+    return "#" + "".join(f"{round(x * share + y * (1 - share)):02x}" for x, y in zip(a, b))
+
+
+# Claude Code theme token -> fsx token (default mode). Token list: code.claude.com/docs/en/terminal-config
+CLAUDE_CODE = {
+    "claude": "primary", "claudeShimmer": "color.red.400",
+    "text": "terminal.foreground", "inverseText": "color.gray.950",
+    "inactive": "foreground-muted", "inactiveShimmer": "foreground",
+    "subtle": "border-strong", "suggestion": "secondary",
+    "permission": "color.blue.400", "permissionShimmer": "color.blue.300",
+    "remember": "color.violet.400",
+    "success": "color.green.400", "error": "color.coral.400",
+    "warning": "color.yellow.400", "warningShimmer": "color.yellow.300", "merged": "color.violet.400",
+    "promptBorder": "border-strong", "promptBorderShimmer": "foreground",
+    "planMode": "secondary", "autoAccept": "color.violet.400", "bashBorder": "color.pink.400",
+    "ide": "color.blue.400", "fastMode": "color.orange.400", "fastModeShimmer": "color.yellow.300",
+    "userMessageBackground": "surface-raised", "userMessageBackgroundHover": "border",
+    "bashMessageBackgroundColor": "surface-raised", "memoryBackgroundColor": "surface-raised",
+    "selectionBg": "selection", "composerSidebarBackground": "surface",
+    "rate_limit_fill": "primary", "rate_limit_empty": "surface-raised",
+    "briefLabelYou": "secondary", "briefLabelClaude": "primary",
+    "red_FOR_SUBAGENTS_ONLY": "color.coral.400", "blue_FOR_SUBAGENTS_ONLY": "color.blue.400",
+    "green_FOR_SUBAGENTS_ONLY": "color.green.400", "yellow_FOR_SUBAGENTS_ONLY": "color.yellow.400",
+    "purple_FOR_SUBAGENTS_ONLY": "color.violet.400", "orange_FOR_SUBAGENTS_ONLY": "color.orange.400",
+    "pink_FOR_SUBAGENTS_ONLY": "color.pink.400", "cyan_FOR_SUBAGENTS_ONLY": "secondary",
+}
+# diff backgrounds: hue at this share over the background
+CLAUDE_CODE_DIFF = {
+    "diffAdded": ("color.green.400", 0.18), "diffRemoved": ("color.coral.400", 0.18),
+    "diffAddedDimmed": ("color.green.400", 0.08), "diffRemovedDimmed": ("color.coral.400", 0.08),
+    "diffAddedWord": ("color.green.400", 0.38), "diffRemovedWord": ("color.coral.400", 0.38),
+}
+
+
+def claude_code(t: dict[str, Color]) -> str:
+    """~/.claude/themes/fsx.json: select it with /theme."""
+    over = {k: t[p].hex for k, p in CLAUDE_CODE.items()}
+    over |= {k: mix(t[p], t["background"], s) for k, (p, s) in CLAUDE_CODE_DIFF.items()}
+    return json.dumps({"name": "fsx", "base": "dark", "overrides": over}, indent=2) + "\n"
+
+
 def outputs(modes: dict[str, dict[str, Color]]) -> dict[str, str]:
-    out = {f"{DIST}/terminal/fsx": ghostty(modes["default"]), f"{DIST}/preview/index.html": preview(modes)}
+    out = {
+        f"{DIST}/terminal/fsx": ghostty(modes["default"]),
+        f"{DIST}/claude-code/fsx.json": claude_code(modes["default"]),
+        f"{DIST}/preview/index.html": preview(modes),
+    }
     for m, t in modes.items():
         out[f"{DIST}/css/{m}.css"] = css(m, t)
         out[f"{DIST}/matplotlib/{m}.mplstyle"] = mplstyle(m, t)

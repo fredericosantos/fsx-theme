@@ -10,7 +10,7 @@ tokens/                     design tokens, W3C DTCG format 2025.10
   semantic.tokens.json      what a colour is for: background, foreground, primary, chart.*, terminal.*
   modes/<mode>.tokens.json  variants that replace semantic tokens in place
 build.py                    writes dist/ from tokens/ (stdlib Python)
-dist/                       generated: terminal/, css/, json/, matplotlib/, plotly/, preview/
+dist/                       generated: terminal/, claude-code/, css/, json/, matplotlib/, plotly/, preview/
 vscode/                     the VS Code extension (published as fsx.fsx-theme), hand-tuned
 ```
 
@@ -40,6 +40,11 @@ cd vscode
 npx @vscode/vsce package   # local .vsix
 npx @vscode/vsce publish   # Marketplace, publisher "fsx"
 ```
+
+## Claude Code
+
+Copy `dist/claude-code/fsx.json` to `~/.claude/themes/fsx.json`, then pick **fsx** in `/theme`
+(restart once if `~/.claude/themes/` is new).
 
 ## Rex
 
